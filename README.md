@@ -28,7 +28,10 @@ contexte/
   01-fiche-aarrr.md                        le business Finary sur une page
   02-questions-entretien.md                les 8 questions d'entretien et leurs réponses estimées
   03-4-questions-avant-de-construire.md    le modèle à remplir avant de construire, avec un exemple
+  04-analyse-client-d2c-complete.md        l'analyse client D2C complète (personas, funnel, rétention, churn, pitch, guide d'entretien de 14 questions)
 ```
+
+**Pour comprendre Finary en profondeur, commence par [l'analyse client D2C complète](contexte/04-analyse-client-d2c-complete.md)** : qui est le client, comment il arrive, pourquoi il reste, pourquoi il part, quelle métrique suivre, le pitch de 2 minutes et la défense de la métrique. La [fiche AARRR](contexte/01-fiche-aarrr.md) en est le résumé sur une page.
 
 Le dossier `contexte/` n'est pas lu par le skill. Il sert aux humains : comprendre d'où viennent les chiffres et les choix du skill, et préparer les entretiens.
 
