@@ -16,13 +16,13 @@ Chaque table et chaque champ servent cette question, et rien d'autre.
 ## Les objets et leurs liens
 
 ```
-Compte connecté ◀── connecte (1:N) ── Utilisateur ── déclenche (1:N) ──▶ Signal d'intention
+Compte connecté ◀── connecte (1:N, FK id_utilisateur) ── Utilisateur ── déclenche (1:N) ──▶ Signal d'intention
                                           │
                                           ├── souscrit (1:N) ──▶ Abonnement
                                           │
                                           └── reçoit (1:N) ──▶ Point de contact
-                                                                   ├ ─ ─ répond à (N:1, optionnel) ─ ─▶ Signal d'intention
-                                                                   └ ─ ─ relance (N:1, optionnel) ─ ─▶ Abonnement
+                                                                   ├ ─ ─ répond à (FK id_signal, optionnel) ─ ─▶ Signal d'intention
+                                                                   └ ─ ─ relance (FK id_abonnement, optionnel) ─ ─▶ Abonnement
 ```
 
 - **Utilisateur** au centre (HubSpot Contact). Il remplace Lead et Company du modèle type.
@@ -30,72 +30,91 @@ Compte connecté ◀── connecte (1:N) ── Utilisateur ── déclenche (
 - **Abonnement** est le « deal » du D2C (HubSpot Deal, pipeline « Conversion »).
 - **Point de contact** est l'activité : e-mail, push, in-app, support. Il peut pointer vers le signal auquel il répond et l'abonnement qu'il relance (liens optionnels).
 
+## Les clés
+
+| Table | Clé primaire (PK) | Clés étrangères (FK) |
+|---|---|---|
+| Utilisateur | id_utilisateur | aucune (email = clé unique) |
+| Compte connecté | id_compte | id_utilisateur → Utilisateur |
+| Signal d'intention | id_signal | id_utilisateur → Utilisateur |
+| Abonnement | id_abonnement | id_utilisateur → Utilisateur |
+| Point de contact | id_contact | id_utilisateur → Utilisateur ; id_signal → Signal (peut être vide) ; id_abonnement → Abonnement (peut être vide) |
+
+- **PK (clé primaire)** : l'identifiant unique de chaque ligne. Il est généré par le système et personne n'a à le remplir, donc il ne compte pas dans les 10 champs.
+- **FK (clé étrangère)** : un champ qui reprend la PK d'une autre table. C'est lui qui fait le lien « qui appartient à quoi » : chaque relation 1:N du schéma est une FK côté N.
+- **UK (clé unique)** : l'email identifie aussi un utilisateur, mais il peut changer. On garde donc un identifiant séparé comme PK.
+
 ## Les champs, et la question du CEO de chacun
 
 ### Utilisateur · 10 champs
 
-| Champ | Valeurs | Question du CEO |
-|---|---|---|
-| email | texte | À qui envoie-t-on la relance ? |
-| opt_in_marketing | oui / non | Combien de gratuits a-t-on le droit de contacter ? |
-| date_inscription | date | Quelle cohorte convertit le mieux à J35 et J90 ? |
-| canal_acquisition | YouTube, SEO, parrainage, affilié… | Quel canal amène des futurs payants, pas juste des inscrits ? |
-| plan_actuel | gratuit, Lite, Plus, Pro | Combien paient aujourd'hui ? (numérateur des 8 %) |
-| date_derniere_visite | date | Qui compte dans le dénominateur (actif 30 j) ? |
-| nb_comptes_connectes | calculé | Combien sont au moment aha ? |
-| date_aha | date du 3e compte | Combien de jours entre inscription et aha ? |
-| tranche_patrimoine | < 50 k€, 50–500 k€, > 500 k€ | Qui a assez de patrimoine pour que Plus vaille son prix ? |
-| score_propension | 0–100, calculé | Quels gratuits vont payer ? (la question) |
+| Clé | Champ | Valeurs | Question du CEO |
+|---|---|---|---|
+| **PK** | id_utilisateur | identifiant généré | Combien d'utilisateurs distincts, sans doublon ? |
+| UK | email | texte | À qui envoie-t-on la relance ? |
+|  | opt_in_marketing | oui / non | Combien de gratuits a-t-on le droit de contacter ? |
+|  | date_inscription | date | Quelle cohorte convertit le mieux à J35 et J90 ? |
+|  | canal_acquisition | YouTube, SEO, parrainage, affilié… | Quel canal amène des futurs payants, pas juste des inscrits ? |
+|  | plan_actuel | gratuit, Lite, Plus, Pro | Combien paient aujourd'hui ? (numérateur des 8 %) |
+|  | date_derniere_visite | date | Qui compte dans le dénominateur (actif 30 j) ? |
+|  | nb_comptes_connectes | calculé | Combien sont au moment aha ? |
+|  | date_aha | date du 3e compte | Combien de jours entre inscription et aha ? |
+|  | tranche_patrimoine | < 50 k€, 50–500 k€, > 500 k€ | Qui a assez de patrimoine pour que Plus vaille son prix ? |
+|  | score_propension | 0–100, calculé | Quels gratuits vont payer ? (la question) |
 
 ### Compte connecté · 6 champs (objet du pari)
 
-| Champ | Valeurs | Question du CEO |
-|---|---|---|
-| utilisateur | lien | À qui appartient ce compte ? |
-| type_compte | banque, courtier, crypto, immo, assurance-vie | Les investisseurs actifs paient-ils plus ? (hyp. : oui) |
-| etablissement | liste | Quelles connexions cassent le plus ? Chez qui dort l'argent à capter ? |
-| date_connexion | date | Quand arrive le 3e compte, avant ou après la fin d'essai ? |
-| statut_synchro | OK, erreur, déconnecté | Combien voient un patrimoine faux ? |
-| date_derniere_synchro_ok | date | Depuis quand c'est cassé ? (alerte au-delà de 7 j) |
+| Clé | Champ | Valeurs | Question du CEO |
+|---|---|---|---|
+| **PK** | id_compte | identifiant généré | Combien de comptes connectés au total ? |
+| FK | id_utilisateur | → Utilisateur | À qui appartient ce compte ? |
+|  | type_compte | banque, courtier, crypto, immo, assurance-vie | Les investisseurs actifs paient-ils plus ? (hyp. : oui) |
+|  | etablissement | liste | Quelles connexions cassent le plus ? Chez qui dort l'argent à capter ? |
+|  | date_connexion | date | Quand arrive le 3e compte, avant ou après la fin d'essai ? |
+|  | statut_synchro | OK, erreur, déconnecté | Combien voient un patrimoine faux ? |
+|  | date_derniere_synchro_ok | date | Depuis quand c'est cassé ? (alerte au-delà de 7 j) |
 
 ### Signal d'intention · 5 champs (objet du pari)
 
-| Champ | Valeurs | Question du CEO |
-|---|---|---|
-| utilisateur | lien | Qui vient de montrer de l'intérêt ? |
-| type_signal | limite 2 synchros, paywall vu, simulateur, retour hebdo… | Quel moment précède le plus souvent l'achat ? |
-| fonction_visee | historique, TRI, frais, projection… | Quelle fonction payante fait le plus envie ? |
-| date | date et heure | Le signal est-il encore chaud ? (< 48 h) |
-| plateforme | iOS, Android, web | Où placer le paywall et le message ? |
+| Clé | Champ | Valeurs | Question du CEO |
+|---|---|---|---|
+| **PK** | id_signal | identifiant généré | Combien de signaux cette semaine ? |
+| FK | id_utilisateur | → Utilisateur | Qui vient de montrer de l'intérêt ? |
+|  | type_signal | limite 2 synchros, paywall vu, simulateur, retour hebdo… | Quel moment précède le plus souvent l'achat ? |
+|  | fonction_visee | historique, TRI, frais, projection… | Quelle fonction payante fait le plus envie ? |
+|  | date | date et heure | Le signal est-il encore chaud ? (< 48 h) |
+|  | plateforme | iOS, Android, web | Où placer le paywall et le message ? |
 
 ### Abonnement · 10 champs (HubSpot Deal)
 
-| Champ | Valeurs | Question du CEO |
-|---|---|---|
-| utilisateur | lien | Qui paie ? |
-| plan | Lite, Plus, Pro | Quelle offre se vend le mieux ? |
-| etape | essai, payant, perdu en essai, résilié, déclassé | Où perd-on les essais ? |
-| origine | reverse trial, essai manuel, paywall, achat direct | Quel levier crée les payants ? |
-| date_fin_essai | date | Qui relancer cette semaine ? |
-| date_conversion | date | Combien de jours entre inscription et paiement ? |
-| periodicite | mensuel, annuel | Quelle part d'annuels, qui churnent moins ? |
-| montant_annuel | € | Combien rapporte un payant, remises comprises ? |
-| date_renouvellement | date | Qui risque de partir ce mois-ci ? |
-| motif_perte | prix, synchro, pas assez de valeur, autre | Pourquoi ceux qui ne paient pas disent-ils non ? |
+| Clé | Champ | Valeurs | Question du CEO |
+|---|---|---|---|
+| **PK** | id_abonnement | identifiant généré | Combien d'essais et d'abonnements, sans doublon ? |
+| FK | id_utilisateur | → Utilisateur | Qui paie ? |
+|  | plan | Lite, Plus, Pro | Quelle offre se vend le mieux ? |
+|  | etape | essai, payant, perdu en essai, résilié, déclassé | Où perd-on les essais ? |
+|  | origine | reverse trial, essai manuel, paywall, achat direct | Quel levier crée les payants ? |
+|  | date_fin_essai | date | Qui relancer cette semaine ? |
+|  | date_conversion | date | Combien de jours entre inscription et paiement ? |
+|  | periodicite | mensuel, annuel | Quelle part d'annuels, qui churnent moins ? |
+|  | montant_annuel | € | Combien rapporte un payant, remises comprises ? |
+|  | date_renouvellement | date | Qui risque de partir ce mois-ci ? |
+|  | motif_perte | prix, synchro, pas assez de valeur, autre | Pourquoi ceux qui ne paient pas disent-ils non ? |
 
 ### Point de contact · 7 champs (activité)
 
-| Champ | Valeurs | Question du CEO |
-|---|---|---|
-| utilisateur | lien | Qui a-t-on atteint ? |
-| canal | e-mail, push, in-app, support | Quel canal fait convertir ? |
-| sequence | J1, J7, J12 essai, fin d'essai, win-back J30… | Quelle séquence rapporte des payants ? |
-| date_envoi | date et heure | Quand l'a-t-on atteint ? |
-| resultat | envoyé, ouvert, cliqué, converti | Le message a-t-il marché ? |
-| signal_lie | lien (optionnel) | En combien de temps répond-on à un signal ? |
-| abonnement_lie | lien (optionnel) | Quel contact a fait basculer l'essai ? |
+| Clé | Champ | Valeurs | Question du CEO |
+|---|---|---|---|
+| **PK** | id_contact | identifiant généré | Combien de messages envoyés ? |
+| FK | id_utilisateur | → Utilisateur | Qui a-t-on atteint ? |
+|  | canal | e-mail, push, in-app, support | Quel canal fait convertir ? |
+|  | sequence | J1, J7, J12 essai, fin d'essai, win-back J30… | Quelle séquence rapporte des payants ? |
+|  | date_envoi | date et heure | Quand l'a-t-on atteint ? |
+|  | resultat | envoyé, ouvert, cliqué, converti | Le message a-t-il marché ? |
+| FK | id_signal | → Signal, peut être vide | En combien de temps répond-on à un signal ? |
+| FK | id_abonnement | → Abonnement, peut être vide | Quel contact a fait basculer l'essai ? |
 
-Total : 5 objets, 38 champs. Montants en tranches pour limiter les données personnelles (RGPD).
+Total : 5 objets, 38 champs plus une clé primaire par objet. Montants en tranches pour limiter les données personnelles (RGPD).
 
 ## Comment le modèle répond, chaque lundi
 
