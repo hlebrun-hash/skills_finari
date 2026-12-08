@@ -29,9 +29,16 @@ contexte/
   02-questions-entretien.md                les 8 questions d'entretien et leurs réponses estimées
   03-4-questions-avant-de-construire.md    le modèle à remplir avant de construire, avec un exemple
   04-analyse-client-d2c-complete.md        l'analyse client D2C complète (personas, funnel, rétention, churn, pitch, guide d'entretien de 14 questions)
+  05-objectif-conversion-8-a-12.md         l'analyse de l'objectif 2027 : passer de 8 % à 12 % d'utilisateurs payants
+atelier/
+  jour-1/
+    CRM-for-Revenue-Jour1-slides.pdf       les slides du jour 1 « CRM for Revenue » (57 pages)
+    Recap-J1-Finary.pdf                    le récap du jour 1 pour Finary (2 pages)
 ```
 
 **Pour comprendre Finary en profondeur, commence par [l'analyse client D2C complète](contexte/04-analyse-client-d2c-complete.md)** : qui est le client, comment il arrive, pourquoi il reste, pourquoi il part, quelle métrique suivre, le pitch de 2 minutes et la défense de la métrique. La [fiche AARRR](contexte/01-fiche-aarrr.md) en est le résumé sur une page.
+
+Le support de cours est dans `atelier/` : les [slides du jour 1 « CRM for Revenue »](atelier/jour-1/CRM-for-Revenue-Jour1-slides.pdf) et le [récap du jour 1 pour Finary](atelier/jour-1/Recap-J1-Finary.pdf) (l'entreprise en 5 lignes, le pari 8 % → 12 %, les fiches mémo). L'[analyse de l'objectif 8 % → 12 %](contexte/05-objectif-conversion-8-a-12.md) répond aux questions de ce récap.
 
 Le dossier `contexte/` n'est pas lu par le skill. Il sert aux humains : comprendre d'où viennent les chiffres et les choix du skill, et préparer les entretiens.
 
