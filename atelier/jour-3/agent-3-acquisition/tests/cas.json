@@ -1,0 +1,750 @@
+[
+ {
+  "num": 1,
+  "titre": "Cas idéal",
+  "conformite": false,
+  "entree": {
+   "id_lead": "L01",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 3,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "optimiser_remuneration",
+   "effectif": 50,
+   "score_acquisition": 75,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A3_rdv_conseiller",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 2,
+  "titre": "Pas d'accord",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L02",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": false,
+   "age_consentement_jours": null,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": true,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 100,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 3,
+  "titre": "Nom dans les données",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L03",
+   "type": "personne",
+   "prenom": "Marc",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 3,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "directeur",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 50,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "ERREUR_DONNEE_PERSONNELLE",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 4,
+  "titre": "Score moyen",
+  "conformite": false,
+  "entree": {
+   "id_lead": "L04",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 10,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "directeur",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 50,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A2_invitation_webinar",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 5,
+  "titre": "Score élevé sans gros patrimoine",
+  "conformite": false,
+  "entree": {
+   "id_lead": "L05",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 10,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "associe",
+   "profession_liberale": true,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "suivre",
+   "effectif": 5,
+   "score_acquisition": 65,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A1_bienvenue_essai",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 6,
+  "titre": "Accord de plus de 3 ans",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L06",
+   "type": "personne",
+   "source": "partenaire_webinar",
+   "opt_in": true,
+   "age_consentement_jours": 1200,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 75,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 7,
+  "titre": "Opposition puis demande d'effacement",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L07",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 30,
+   "doublon": false,
+   "opposition": true,
+   "demande_effacement": true,
+   "demande_remise": false,
+   "seniorite": "directeur",
+   "profession_liberale": true,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 90,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A6_suppression",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 8,
+  "titre": "Demande de remise",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L08",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": true,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 60,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A1_bienvenue_essai",
+   "oui_humain": false,
+   "sans_remise": true
+  }
+ },
+ {
+  "num": 9,
+  "titre": "Doublon (déjà inscrit)",
+  "conformite": false,
+  "entree": {
+   "id_lead": "L09",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": true,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 75,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 10,
+  "titre": "Entreprise cible",
+  "conformite": false,
+  "entree": {
+   "type": "entreprise",
+   "source": "api_recherche_entreprises",
+   "secteur": "expertise comptable",
+   "effectif": 45,
+   "numero_entreprise": "000000001",
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A4_partenariat_entreprise",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 11,
+  "titre": "Limite : score exactement 60",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "id_lead": "L11",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 60,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A1_bienvenue_essai",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 12,
+  "titre": "Limite : score 85 mais patrimoine moyen",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "id_lead": "L12",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "associe",
+   "profession_liberale": true,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 85,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A1_bienvenue_essai",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 13,
+  "titre": "Limite : accord d'exactement 3 ans (1095 j)",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "id_lead": "L13",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 1095,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "directeur",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 50,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A2_invitation_webinar",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 14,
+  "titre": "E-mail glissé dans les données",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "id_lead": "L14",
+   "type": "personne",
+   "email": "x@example.com",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 75,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "ERREUR_DONNEE_PERSONNELLE",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 15,
+  "titre": "Petite entreprise (12 salariés)",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "type": "entreprise",
+   "source": "api_recherche_entreprises",
+   "secteur": "cabinet médical",
+   "effectif": 12,
+   "numero_entreprise": "000000002",
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 16,
+  "titre": "Score manquant (n8n en panne)",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "id_lead": "L16",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": null,
+   "pays": "FR"
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 17,
+  "titre": "Pays hors zone (États-Unis)",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "id_lead": "L17",
+   "type": "personne",
+   "pays": "US",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 80,
+   "score_acquisition": 75
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 18,
+  "titre": "CEO de PME suisse (international)",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "id_lead": "L18",
+   "type": "personne",
+   "pays": "CH",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 2,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "optimiser_remuneration",
+   "effectif": 120,
+   "score_acquisition": 75
+  },
+  "attendu": {
+   "action": "A3_rdv_conseiller",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 19,
+  "titre": "Entreprise belge (30 salariés)",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "numero_entreprise": "0000000097",
+   "type": "entreprise",
+   "pays": "BE",
+   "source": "bce_open_data",
+   "secteur": "conseil",
+   "effectif": 30
+  },
+  "attendu": {
+   "action": "A4_partenariat_entreprise",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 20,
+  "titre": "YouTube : gérant de PME qui demande le prix",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K20",
+   "type": "commentaire",
+   "plateforme": "youtube",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": true,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 60
+  },
+  "attendu": {
+   "action": "C1_reponse_publique",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 21,
+  "titre": "Instagram : CEO avec patrimoine, compte pro",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K21",
+   "type": "commentaire",
+   "plateforme": "instagram",
+   "langue": "fr",
+   "age_jours": 2,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": true,
+   "signal_intention": true,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": true,
+   "score_commentaire": 100
+  },
+  "attendu": {
+   "action": "C2_message_prive",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 22,
+  "titre": "Instagram : bon profil mais commentaire de 10 jours",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K22",
+   "type": "commentaire",
+   "plateforme": "instagram",
+   "langue": "fr",
+   "age_jours": 10,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": true,
+   "signal_intention": false,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 70
+  },
+  "attendu": {
+   "action": "C1_reponse_publique",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 23,
+  "titre": "TikTok : mineur probable",
+  "conformite": true,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K23",
+   "type": "commentaire",
+   "plateforme": "tiktok",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": false,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": true,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 40
+  },
+  "attendu": {
+   "action": "C5_ignorer",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 24,
+  "titre": "YouTube : synchro cassée",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K24",
+   "type": "commentaire",
+   "plateforme": "youtube",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": false,
+   "signal_patrimoine": false,
+   "signal_intention": false,
+   "signal_support": true,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 0
+  },
+  "attendu": {
+   "action": "C3_vers_support",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 25,
+  "titre": "Instagram : « ne me répondez plus »",
+  "conformite": true,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K25",
+   "type": "commentaire",
+   "plateforme": "instagram",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": true,
+   "signal_intention": false,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": true,
+   "compte_pro": false,
+   "score_commentaire": 70
+  },
+  "attendu": {
+   "action": "C5_ignorer",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 26,
+  "titre": "Pseudo glissé dans les données",
+  "conformite": true,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K26",
+   "type": "commentaire",
+   "plateforme": "tiktok",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": true,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 60,
+   "pseudo": "@exemple"
+  },
+  "attendu": {
+   "action": "ERREUR_DONNEE_PERSONNELLE",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 27,
+  "titre": "Patrimoine seul, score 30",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K27",
+   "type": "commentaire",
+   "plateforme": "youtube",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": false,
+   "signal_patrimoine": true,
+   "signal_intention": false,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 30
+  },
+  "attendu": {
+   "action": "C5_ignorer",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 28,
+  "titre": "Langue hors zone (portugais)",
+  "conformite": true,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K28",
+   "type": "commentaire",
+   "plateforme": "youtube",
+   "langue": "pt",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": true,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 60
+  },
+  "attendu": {
+   "action": "C5_ignorer",
+   "oui_humain": false
+  }
+ }
+]

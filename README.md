@@ -1,103 +1,78 @@
-# Skills Finari : `finary-tool-builder`
+# Finary · Atelier Speak & Launch, CRM & Relation client
 
-Un skill Claude pour concevoir et construire des outils (tableau de bord, calculateur, workflow HubSpot, script, page) adaptés au business D2C de **Finary** (souvent écrit « Finari » dans l'atelier).
+Ce dépôt rassemble le travail de notre équipe pendant l'atelier **Speak & Launch, CRM & Relation client · HubSpot**, sur le cas **Finary** (souvent écrit « Finari » dans l'atelier), l'app française de suivi de patrimoine.
 
-Il vient de l'atelier **Speak & Launch — CRM & Relation client · HubSpot**. Au lieu de repartir de zéro à chaque demande, Claude connaît déjà le client Finary, son funnel AARRR, son moment « aha », sa queen metric et ses trois fuites de revenu. Il construit donc des outils qui font bouger les bons chiffres.
+## Le pari en une phrase
 
-## Ce que fait le skill
+> **8 % des utilisateurs de Finary paient. Objectif : 12 % en 2027.**
+> Tout ce qui est ici sert à répondre à une seule question : **quels utilisateurs gratuits vont payer, et quand les atteint-on ?**
 
-Quand tu demandes à Claude un outil pour Finary, le skill lui fait suivre toujours la même démarche :
+## Parcours de lecture (20 minutes)
 
-| Étape | Ce que Claude fait |
-|---|---|
-| 0. Les 4 questions | Pour qui et quelle décision ? Quel chiffre doit bouger ? Quelles données ? Comment sait-on que ça marche ? |
-| 1. Cadrer | Identifie l'utilisateur de l'outil (CEO, growth, support, CRM, client final) et la décision à aider. |
-| 2. Rattacher à l'AARRR | Dit quelle étape l'outil sert et quelle métrique il fait bouger. S'il ne touche ni la queen metric ni une fuite, il le dit et propose un recadrage. |
-| 3. Définir les données | Liste les champs (propriétés HubSpot, données produit) et signale ceux qui manquent. |
-| 4. Construire | Livre la plus petite version utile : un artefact, un fichier, un workflow pas à pas, un script. |
-| 5. Mesurer | Termine par la métrique de succès, sa valeur de départ et la fréquence de suivi. |
+Lis dans cet ordre. Chaque étape répond à la question laissée ouverte par la précédente.
 
-Règles que Claude respecte : français simple, chiffres avec unité et source, aucune donnée client inventée (données d'exemple étiquetées), cadre AMF et RGPD, chiffres non sourcés marqués « hypothèse ».
+| # | À lire | Ce que tu y trouves | Temps |
+|---|---|---|---|
+| 1 | [**Notre démarche, module par module**](docs/01-demarche.md) | Pourquoi on a construit chaque morceau, dans l'ordre : comprendre le client, fixer le pari, modèle de données, Supabase, agents | 6 min |
+| 2 | [Finary sur une page](contexte/01-fiche-aarrr.md) | Le funnel AARRR, le moment aha (3 comptes connectés), la queen metric, les 3 fuites de revenu | 3 min |
+| 3 | [Le pari 8 % → 12 %](contexte/05-objectif-conversion-8-a-12.md) | Est-ce tenable ? Benchmarks, concurrents, les 5 leviers | 3 min |
+| 4 | [Le modèle de données sur une page](contexte/06-modele-donnees-crm.md) | 5 objets, 38 champs, et pour chaque champ la question du CEO | 2 min |
+| 5 | [**Comment notre Supabase est organisé**](docs/02-supabase.md) | Le diagramme des tables, pourquoi chaque table et chaque vue, comment les agents lisent et écrivent | 4 min |
+| 6 | [L'agent 3 · Acquisition (hector)](atelier/jour-3/agent-3-acquisition/README.md) puis sa [fiche résultat](atelier/jour-3/agent-3-acquisition/fiche-resultat.md) | Le brief signé, les sources autorisées, les actions, les garde-fous, les tests | 2 min |
+
+## Comment tout s'emboîte
+
+```mermaid
+flowchart LR
+    C["Comprendre Finary<br/>contexte/"] --> P["Pari 8 % → 12 %"]
+    P --> M["Modèle de données<br/>jour 2"]
+    M --> S[("Supabase<br/>12 tables, 6 vues")]
+    S --> N["n8n calcule"]
+    N --> D["Dust agit"]
+    D --> N
+    N --> S
+    S --> R["Vues de résultat<br/>taux_payants, agent3_resultat"]
+```
+
+**Les 5 agents de l'équipe**, un par étape du parcours client : 3. Acquisition (trouver, **hector**, détaillé ici), 1. Scoring (classer), 2. Conversion (faire payer), 4. Anti-désabonnement (garder), 5. Pilote hebdo (piloter). Les agents 1, 2, 4 et 5 sont cités pour leur rôle ; leur construction est faite par les autres membres de l'équipe.
+
+**Les règles communes** : n8n calcule, Dust agit ; jamais de nom ni d'e-mail envoyés à une IA ; e-mail seulement avec accord ; jamais une remise seule ; chaque agent comparé à un groupe témoin.
 
 ## Contenu du dépôt
 
 ```
-finary-tool-builder/
-  SKILL.md                                 le skill lui-même (le seul fichier à installer)
-contexte/
-  01-fiche-aarrr.md                        le business Finary sur une page
-  02-questions-entretien.md                les 8 questions d'entretien et leurs réponses estimées
-  03-4-questions-avant-de-construire.md    le modèle à remplir avant de construire, avec un exemple
-  04-analyse-client-d2c-complete.md        l'analyse client D2C complète (personas, funnel, rétention, churn, pitch, guide d'entretien de 14 questions)
-  05-objectif-conversion-8-a-12.md         l'analyse de l'objectif 2027 : passer de 8 % à 12 % d'utilisateurs payants
-  06-modele-donnees-crm.md                 le modèle de données du CRM sur une page (exercice du jour 2)
+docs/
+  01-demarche.md                         la réflexion derrière chaque module (commence ici)
+  02-supabase.md                         la base : diagramme, tables, vues, lecture et écriture des agents
+contexte/                                l'analyse du client, pour comprendre les choix
+  01-fiche-aarrr.md                      Finary sur une page
+  02-questions-entretien.md              les questions d'entretien et les réponses estimées
+  03-4-questions-avant-de-construire.md  le modèle de brief (4 questions) avant tout outil ou agent
+  04-analyse-client-d2c-complete.md      l'analyse client complète (personas, funnel, churn, pitch)
+  05-objectif-conversion-8-a-12.md       le pari 8 % → 12 %
+  06-modele-donnees-crm.md               le modèle de données sur une page
 atelier/
-  jour-1/
-    CRM-for-Revenue-Jour1-slides.pdf       les slides du jour 1 « CRM for Revenue » (57 pages)
-    Recap-J1-Finary.pdf                    le récap du jour 1 pour Finary (2 pages)
+  jour-1/                                slides du cours et récap du jour 1
   jour-2/
-    CRM-for-Revenue-Jour2-Build-your-own-CRM.pdf   l'exercice du jour 2 (3 pages)
-    modele-donnees-crm-finary.html                 le modèle de données Finary, version visuelle à ouvrir dans un navigateur
+    modele-donnees-crm-finary.html       le modèle de données, version visuelle
+    supabase/schema.sql                  la base du CRM (8 tables, 2 vues), rejouable
+  jour-3/
+    agent-3-acquisition/                 l'agent d'hector : brief, instructions Dust, SQL, 28 cas de test
+finary-tool-builder/                     un skill Claude qui connaît Finary et pose les 4 questions avant de construire
 ```
 
-**Pour comprendre Finary en profondeur, commence par [l'analyse client D2C complète](contexte/04-analyse-client-d2c-complete.md)** : qui est le client, comment il arrive, pourquoi il reste, pourquoi il part, quelle métrique suivre, le pitch de 2 minutes et la défense de la métrique. La [fiche AARRR](contexte/01-fiche-aarrr.md) en est le résumé sur une page.
+## Essayer en 2 minutes
 
-Le support de cours est dans `atelier/` : les [slides du jour 1 « CRM for Revenue »](atelier/jour-1/CRM-for-Revenue-Jour1-slides.pdf) et le [récap du jour 1 pour Finary](atelier/jour-1/Recap-J1-Finary.pdf) (l'entreprise en 5 lignes, le pari 8 % → 12 %, les fiches mémo). L'[analyse de l'objectif 8 % → 12 %](contexte/05-objectif-conversion-8-a-12.md) répond aux questions de ce récap. Le [modèle de données du CRM](contexte/06-modele-donnees-crm.md) est le rendu de l'exercice du jour 2 : cinq objets, 38 champs, chacun relié à une question du CEO.
+1. **La base** : dans l'éditeur SQL de Supabase, lance [`schema.sql`](atelier/jour-2/supabase/schema.sql) puis [`acquisition.sql`](atelier/jour-3/agent-3-acquisition/acquisition.sql), puis `select * from gratuits_a_payer;`.
+2. **Les tests de l'agent 3** (Python 3, sans dépendance) :
+   ```bash
+   cd atelier/jour-3/agent-3-acquisition/tests && python3 lancer_tests.py
+   ```
+   Résultat attendu : tous les cas passent, `Verdict : OK`.
+3. **Le skill** : voir [`finary-tool-builder/README.md`](finary-tool-builder/README.md).
 
-Le dossier `contexte/` n'est pas lu par le skill. Il sert aux humains : comprendre d'où viennent les chiffres et les choix du skill, et préparer les entretiens.
+## À savoir
 
-## Installer le skill
-
-### Sur claude.ai (web, desktop)
-
-1. Télécharge le dossier `finary-tool-builder/` et compresse-le en `finary-tool-builder.zip` (le zip doit contenir le dossier, avec `SKILL.md` dedans).
-2. Dans claude.ai, va dans **Paramètres → Capacités → Skills** (le nom du menu peut varier) et clique sur **Importer un skill**.
-3. Choisis le zip. Le skill apparaît dans la liste ; vérifie qu'il est activé.
-
-### Sur Claude Code
-
-Pour toi seul, sur tous tes projets :
-
-```bash
-git clone https://github.com/hlebrun-hash/skills_finari.git
-mkdir -p ~/.claude/skills
-cp -r skills_finari/finary-tool-builder ~/.claude/skills/
-```
-
-Pour toute l'équipe d'un projet (le skill est versionné avec le code) :
-
-```bash
-mkdir -p .claude/skills
-cp -r chemin/vers/skills_finari/finary-tool-builder .claude/skills/
-git add .claude/skills/finary-tool-builder && git commit -m "Ajoute le skill finary-tool-builder"
-```
-
-Relance Claude Code : le skill est chargé automatiquement quand ta demande correspond à sa description. Tu peux aussi l'appeler directement avec `/finary-tool-builder`.
-
-## Exemples de demandes
-
-- « Construis le tableau de bord du lundi du CEO de Finary : queen metric et les 3 fuites. »
-- « Conçois un workflow HubSpot qui alerte le support quand un abonné payant a une synchro cassée depuis 7 jours. »
-- « Écris la séquence e-mail J1 à J14 de l'essai Plus pour amener l'utilisateur à 3 comptes connectés. »
-- « Fais un calculateur "combien tu paies de frais" pour une page SEO. »
-- « Propose un score "suivi → investi" dans HubSpot pour cibler Finary Life. »
-- « Prépare un script qui exporte les contacts HubSpot en fin d'essai sans 3e compte connecté. »
-
-Astuce : dis qui utilisera l'outil et quelle décision il doit prendre. Sinon Claude te posera la question (étape 0).
-
-## Ce qu'il faut savoir avant de s'en servir
-
-- **Les chiffres sont publics et datés** (2025-2026, vérifiés le 7 décembre 2026). Tout ce qui est marqué « hypothèse » est une estimation à confirmer avec les données HubSpot et produit.
-- **Deux choix restent ouverts** : la queen metric retenue est « utilisateurs actifs hebdo avec un portefeuille sain » ; l'alternative défendable est « collecte nette hebdomadaire ». Le seuil du moment aha (3 comptes connectés) est aussi à calibrer. Voir `contexte/01-fiche-aarrr.md`.
-- **Pas de vraies données client** dans ce dépôt ni dans les sorties du skill.
-
-## Contribuer
-
-1. Crée une branche : `git checkout -b ma-modif`.
-2. Modifie `finary-tool-builder/SKILL.md` ou un fichier de `contexte/`.
-3. Si un chiffre change, mets à jour la fiche AARRR **et** le SKILL.md, avec la source et la date. Un chiffre sans source porte la mention « hypothèse ».
-4. Garde le SKILL.md court (moins d'une page) : le détail va dans `contexte/`.
-5. Teste : installe ta version, lance 2 ou 3 demandes de la liste ci-dessus et vérifie que Claude suit bien les étapes 0 à 5.
-6. Ouvre une pull request qui explique ce qui change et pourquoi.
-
-Une réponse d'entretien a confirmé ou tué une hypothèse ? C'est la contribution la plus utile : remplace l'estimation dans `contexte/02-questions-entretien.md` par le vrai chiffre et sa source (« qui ; quand »).
+- **Chiffres publics et datés** (vérifiés en décembre 2026). Tout ce qui est marqué « hypothèse » est une estimation à confirmer avec les vraies données.
+- **Aucune donnée client réelle** : toutes les lignes d'exemple sont fictives (adresses `example.com`).
+- **Ce qui reste ouvert** : la définition exacte du taux de payants, les poids des scores, et le test de l'agent 3 avec le vrai modèle d'IA. Détail à la fin de [la démarche](docs/01-demarche.md#ce-qui-reste-ouvert).
