@@ -130,6 +130,7 @@ En une phrase pour le jury : *« On ne va pas chercher les dirigeants de PME, on
 
 ## Fichiers
 
+- [`fiche-resultat-tests.md`](fiche-resultat-tests.md) : la fiche résultat des tests (chaque cas, attendu, obtenu, échecs et corrections).
 - [`fiche-resultat.md`](fiche-resultat.md) : la fiche résultat sur une page (version en ligne : https://claude.ai/artifact/Y1UgERHJ21QuXmXxg2YSGW).
 - [`cas-de-test.md`](cas-de-test.md) : les 10 cas, à écrire avant le build.
 - [`instructions-agent.md`](instructions-agent.md) : instructions à coller dans Dust (ou dans le nœud AI Agent de n8n avec Mistral ou Gemini).
