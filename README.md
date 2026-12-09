@@ -38,6 +38,8 @@ atelier/
   jour-2/
     CRM-for-Revenue-Jour2-Build-your-own-CRM.pdf   l'exercice du jour 2 (3 pages)
     modele-donnees-crm-finary.html                 le modèle de données Finary, version visuelle à ouvrir dans un navigateur
+  jour-3/
+    agent-3-acquisition/                   l'agent externe (leads haut patrimoine via LinkedIn Ads) : brief, 10 cas de test, instructions, SQL
 ```
 
 **Pour comprendre Finary en profondeur, commence par [l'analyse client D2C complète](contexte/04-analyse-client-d2c-complete.md)** : qui est le client, comment il arrive, pourquoi il reste, pourquoi il part, quelle métrique suivre, le pitch de 2 minutes et la défense de la métrique. La [fiche AARRR](contexte/01-fiche-aarrr.md) en est le résumé sur une page.
