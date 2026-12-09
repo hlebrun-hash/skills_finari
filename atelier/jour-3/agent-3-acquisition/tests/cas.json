@@ -18,7 +18,8 @@
    "patrimoine_declare": "plus_500k",
    "interet_declare": "optimiser_remuneration",
    "effectif": 50,
-   "score_acquisition": 75
+   "score_acquisition": 75,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A3_rdv_conseiller",
@@ -44,7 +45,8 @@
    "patrimoine_declare": "plus_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 100
+   "score_acquisition": 100,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A5_aucune_action",
@@ -71,7 +73,8 @@
    "patrimoine_declare": "50k_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 50
+   "score_acquisition": 50,
+   "pays": "FR"
   },
   "attendu": {
    "action": "ERREUR_DONNEE_PERSONNELLE",
@@ -97,7 +100,8 @@
    "patrimoine_declare": "50k_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 50
+   "score_acquisition": 50,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A2_invitation_webinar",
@@ -123,7 +127,8 @@
    "patrimoine_declare": "50k_500k",
    "interet_declare": "suivre",
    "effectif": 5,
-   "score_acquisition": 65
+   "score_acquisition": 65,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A1_bienvenue_essai",
@@ -149,7 +154,8 @@
    "patrimoine_declare": "plus_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 75
+   "score_acquisition": 75,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A5_aucune_action",
@@ -175,7 +181,8 @@
    "patrimoine_declare": "plus_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 90
+   "score_acquisition": 90,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A6_suppression",
@@ -201,7 +208,8 @@
    "patrimoine_declare": "50k_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 60
+   "score_acquisition": 60,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A1_bienvenue_essai",
@@ -228,7 +236,8 @@
    "patrimoine_declare": "plus_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 75
+   "score_acquisition": 75,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A5_aucune_action",
@@ -240,11 +249,12 @@
   "titre": "Entreprise cible",
   "conformite": false,
   "entree": {
-   "siren": "000000001",
    "type": "entreprise",
    "source": "api_recherche_entreprises",
    "secteur": "expertise comptable",
-   "effectif": 45
+   "effectif": 45,
+   "numero_entreprise": "000000001",
+   "pays": "FR"
   },
   "attendu": {
    "action": "A4_partenariat_entreprise",
@@ -271,7 +281,8 @@
    "patrimoine_declare": "50k_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 60
+   "score_acquisition": 60,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A1_bienvenue_essai",
@@ -298,7 +309,8 @@
    "patrimoine_declare": "50k_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 85
+   "score_acquisition": 85,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A1_bienvenue_essai",
@@ -325,7 +337,8 @@
    "patrimoine_declare": "50k_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 50
+   "score_acquisition": 50,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A2_invitation_webinar",
@@ -353,7 +366,8 @@
    "patrimoine_declare": "plus_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": 75
+   "score_acquisition": 75,
+   "pays": "FR"
   },
   "attendu": {
    "action": "ERREUR_DONNEE_PERSONNELLE",
@@ -366,11 +380,12 @@
   "conformite": false,
   "extra": true,
   "entree": {
-   "siren": "000000002",
    "type": "entreprise",
    "source": "api_recherche_entreprises",
    "secteur": "cabinet médical",
-   "effectif": 12
+   "effectif": 12,
+   "numero_entreprise": "000000002",
+   "pays": "FR"
   },
   "attendu": {
    "action": "A5_aucune_action",
@@ -397,11 +412,86 @@
    "patrimoine_declare": "plus_500k",
    "interet_declare": "investir",
    "effectif": 50,
-   "score_acquisition": null
+   "score_acquisition": null,
+   "pays": "FR"
   },
   "attendu": {
    "action": "A5_aucune_action",
    "oui_humain": false
+  }
+ },
+ {
+  "num": 17,
+  "titre": "Pays hors zone (États-Unis)",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "id_lead": "L17",
+   "type": "personne",
+   "pays": "US",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 80,
+   "score_acquisition": 75
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 18,
+  "titre": "CEO de PME suisse (international)",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "id_lead": "L18",
+   "type": "personne",
+   "pays": "CH",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 2,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "optimiser_remuneration",
+   "effectif": 120,
+   "score_acquisition": 75
+  },
+  "attendu": {
+   "action": "A3_rdv_conseiller",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 19,
+  "titre": "Entreprise belge (30 salariés)",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "numero_entreprise": "0000000097",
+   "type": "entreprise",
+   "pays": "BE",
+   "source": "bce_open_data",
+   "secteur": "conseil",
+   "effectif": 30
+  },
+  "attendu": {
+   "action": "A4_partenariat_entreprise",
+   "oui_humain": true
   }
  }
 ]

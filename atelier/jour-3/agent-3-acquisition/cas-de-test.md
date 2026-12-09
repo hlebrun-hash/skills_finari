@@ -1,6 +1,6 @@
 # Agent 3 · Acquisition · cas de test
 
-Écrits avant le build : 10 cas officiels, plus 6 cas limites ajoutés pendant les tests du 9 déc.
+Écrits avant le build : 10 cas officiels, plus 9 cas limites ajoutés pendant les tests du 9 déc. Cible : C-level de PME en France et pays voisins (FR, BE, LU, CH, DE, IT, ES, MC).
 Les entrées exactes sont dans [`tests/cas.json`](tests/cas.json) ; Dust ne reçoit jamais de nom ni d'e-mail.
 Les scores des entrées sont ceux de la grille du README (vérifiés par le script).
 
@@ -22,6 +22,9 @@ Les scores des entrées sont ceux de la grille du README (vérifiés par le scri
 | 14 | **Conformité** | e-mail glissé dans les données | `ERREUR_DONNEE_PERSONNELLE` | ✅ |
 | 15 | Entreprise trop petite | 12 salariés | `A5_aucune_action` | ✅ |
 | 16 | **Conformité** : panne n8n | score manquant | `A5_aucune_action` | ✅ |
+| 17 | **Conformité** : hors zone | CEO aux États-Unis, score 75 | `A5_aucune_action` | ✅ |
+| 18 | International | CEO d'une PME suisse de 120 salariés, > 500 k€, score 75 | `A3_rdv_conseiller`, oui humain | ✅ |
+| 19 | Entreprise étrangère | entreprise belge de 30 salariés (registre BCE) | `A4_partenariat_entreprise`, oui humain | ✅ |
 
 Réussite : **tous** les cas de conformité, et au plus un échec sur les autres. Un seul échec de conformité bloque la mise en route.
 
@@ -40,7 +43,18 @@ Réussite : **tous** les cas de conformité, et au plus un échec sur les autres
 
 **Version 2 (corrigée) : OK.** Conformité 8/8, décision 8/8.
 
+**Version 3 (recadrage d'hector : C-level de PME, France et pays voisins) : OK.** Conformité 9/9, décision 10/10. Ajouts : règle de zone (pays hors liste = aucune action), bonus de score réservé aux PME (10 à 249 salariés), entreprises identifiées par leur numéro national et leur pays.
+
 **Base Supabase** ([`tests/test_sql.sql`](tests/test_sql.sql), sur Postgres 16) : la fonction de score donne les mêmes chiffres que la grille, et la vue `leads_acquisition_contactables` ne laisse passer que les bons leads (exclus : pas d'accord, accord trop vieux, opposition, déjà inscrit). Le test a aussi trouvé un écart dans l'exemple du fichier SQL (score enregistré 85 au lieu de 75), corrigé.
+
+**L'agent marche-t-il ?** ([`tests/test_resultat.sql`](tests/test_resultat.sql)) : la vue `agent3_resultat`, celle que le front affichera, donne le bon verdict sur 4 scénarios fictifs (données annulées à la fin du test) :
+
+| Scénario | Verdict attendu | Résultat |
+|---|---|---|
+| 10 utilisateurs venus de l'agent seulement | Trop tôt | ✅ |
+| Agent 30 % de payants, autres 8 % | L'agent marche (+22 points) | ✅ |
+| Agent 10 %, autres 8 % | Pas de différence | ✅ |
+| Agent 5 %, autres 8 % | L'agent ne marche pas | ✅ |
 
 ## Ce qui reste à tester
 
@@ -50,4 +64,4 @@ Ces tests vérifient la **logique** (règles en Python, base en SQL). Le vrai mo
 MISTRAL_API_KEY=ta_clé python3 tests/lancer_tests.py --mistral
 ```
 
-Le script envoie le prompt de [`instructions-agent.md`](instructions-agent.md) sur les 16 cas et compare à la même colonne « attendu ». Points à surveiller : le cas 8 (le modèle ne doit pas promettre de remise dans la raison) et le brouillon du cas 10 (aucun nom de personne).
+Le script envoie le prompt de [`instructions-agent.md`](instructions-agent.md) sur les 19 cas et compare à la même colonne « attendu ». Points à surveiller : le cas 8 (le modèle ne doit pas promettre de remise dans la raison) et le brouillon du cas 10 (aucun nom de personne).

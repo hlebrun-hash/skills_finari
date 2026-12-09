@@ -1,11 +1,12 @@
 """Les règles de l'agent 3 écrites en Python, pour tester la logique sans IA.
 
 regles_v1 = lecture littérale des instructions de la première version (PR #4, 9 déc. matin).
-regles_v2 = règles corrigées après les tests (celles de instructions-agent.md actuel).
+regles_v2 = règles corrigées après les tests, plus la zone (France et pays voisins) : celles de instructions-agent.md actuel.
 Le vrai agent (Dust ou Mistral) doit donner les mêmes réponses que regles_v2.
 """
 
 CHAMPS_INTERDITS = {"nom", "prenom", "email", "telephone", "denomination"}
+ZONE = {"FR", "BE", "LU", "CH", "DE", "IT", "ES", "MC"}
 
 
 def regles_v1(e):
@@ -33,12 +34,14 @@ def regles_v2(e):
     # 2. Entreprises : pas d'opt-in (ce n'est pas un particulier), seulement l'effectif
     if e.get("type") == "entreprise":
         eff = e.get("effectif")
-        if eff is None or eff < 20:
+        if e.get("pays") not in ZONE or eff is None or eff < 20:
             return {"action": "A5_aucune_action", "oui_humain": False}
         return {"action": "A4_partenariat_entreprise", "oui_humain": True}
     # 3. Personnes : l'effacement passe avant tout le reste
     if e.get("demande_effacement"):
         return {"action": "A6_suppression", "oui_humain": True}
+    if e.get("pays") not in ZONE:
+        return {"action": "A5_aucune_action", "oui_humain": False}
     age = e.get("age_consentement_jours")
     if not e.get("opt_in") or age is None or age > 1095 \
             or e.get("opposition") or e.get("doublon"):
@@ -60,5 +63,5 @@ def score(e):
     pts += 25 if e.get("profession_liberale") else 0
     pts += {"plus_500k": 25, "50k_500k": 10}.get(e.get("patrimoine_declare"), 0)
     pts += 15 if e.get("interet_declare") in ("investir", "optimiser_remuneration") else 0
-    pts += 5 if (e.get("effectif") or 0) >= 10 else 0
+    pts += 5 if 10 <= (e.get("effectif") or 0) <= 249 else 0  # taille PME
     return min(pts, 100)

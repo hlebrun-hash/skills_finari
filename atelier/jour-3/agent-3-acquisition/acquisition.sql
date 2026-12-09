@@ -4,6 +4,7 @@
 -- Données d'exemple fictives.
 -- =====================================================================
 
+drop view  if exists agent3_resultat, agent3_resultat_mensuel cascade;
 drop table if exists action_acquisition, lead_acquisition, entreprise_cible cascade;
 drop function if exists calcul_score_acquisition(text, boolean, tranche_patrimoine, text, int);
 
@@ -17,7 +18,7 @@ language sql immutable as $$
     + case when profession_liberale then 25 else 0 end
     + case patrimoine when 'plus_500k' then 25 when '50k_500k' then 10 else 0 end
     + case when interet in ('investir','optimiser_remuneration') then 15 else 0 end
-    + case when coalesce(effectif,0) >= 10 then 5 else 0 end)
+    + case when effectif between 10 and 249 then 5 else 0 end)   -- taille PME
 $$;
 
 -- 1. Ce que le formulaire LinkedIn (ou un partenaire) nous apprend sur un lead,
@@ -26,7 +27,9 @@ $$;
 create table lead_acquisition (
   id_lead_acquisition    uuid primary key default gen_random_uuid(),
   id_lead                uuid not null unique references lead(id_lead) on delete cascade,
-  campagne               text not null,          -- ex. « LI-bilan-dirigeant-T1 »
+  campagne               text not null,          -- ex. « LI-bilan-dirigeant-T1-BE-fr »
+  pays                   text not null check (pays in ('FR','BE','LU','CH','DE','IT','ES','MC')),  -- zone de l'agent
+  groupe_temoin          boolean not null default false,  -- 20 % tirés au sort par n8n : e-mail standard seulement
   texte_consentement     text not null,          -- la phrase exacte cochée par la personne
   date_consentement      timestamptz not null,
   opposition             boolean not null default false,  -- désinscription
@@ -42,11 +45,12 @@ create table lead_acquisition (
 
 -- 2. Entreprises cibles pour les partenariats (aucune personne, aucun nom de dirigeant).
 create table entreprise_cible (
-  siren            text primary key,
-  denomination     text not null,
+  numero_entreprise text primary key,            -- SIREN (FR), n° BCE (BE), IDE (CH)…
+  pays             text not null check (pays in ('FR','BE','LU','CH','DE','IT','ES','MC')),
+  denomination     text not null,               -- jamais envoyée à l'IA
   secteur          text,
   effectif         int,
-  source           text not null default 'api_recherche_entreprises',
+  source           text not null,               -- api_recherche_entreprises, bce_open_data, zefix…
   statut           text not null default 'nouveau' check (statut in ('nouveau','brouillon_pret','envoye','refus','partenaire'))
 );
 
@@ -54,30 +58,29 @@ create table entreprise_cible (
 create table action_acquisition (
   id_action        uuid primary key default gen_random_uuid(),
   id_lead          uuid references lead(id_lead) on delete cascade,
-  siren            text references entreprise_cible(siren) on delete cascade,
+  numero_entreprise text references entreprise_cible(numero_entreprise) on delete cascade,
   action           text not null check (action in ('A1_bienvenue_essai','A2_invitation_webinar','A3_rdv_conseiller',
                                                    'A4_partenariat_entreprise','A5_aucune_action','A6_suppression')),
   raison           text not null,
   oui_humain_requis boolean not null default false,
   valide_par       text,                          -- qui a dit oui
-  groupe_temoin    boolean not null default false,
   date_action      timestamptz not null default now(),
-  check (id_lead is not null or siren is not null)
+  check (id_lead is not null or numero_entreprise is not null)
 );
 
 -- 4. Exemple fictif
 insert into lead (id_lead, email, prenom, source, statut, opt_in_marketing, interet) values
   ('aaaa0000-0000-0000-0000-000000000001','dirigeante@example.com','Exemple','linkedin_leadgen','nouveau', true, 'bilan dirigeant');
-insert into lead_acquisition (id_lead, campagne, texte_consentement, date_consentement, seniorite, patrimoine_declare, interet_declare, effectif_entreprise, score_acquisition) values
-  ('aaaa0000-0000-0000-0000-000000000001','LI-bilan-dirigeant-T1',
+insert into lead_acquisition (id_lead, campagne, pays, texte_consentement, date_consentement, seniorite, patrimoine_declare, interet_declare, effectif_entreprise, score_acquisition) values
+  ('aaaa0000-0000-0000-0000-000000000001','LI-bilan-dirigeant-T1-FR','FR',
    'J''accepte que Finary me contacte par e-mail au sujet de ses offres.', now()-interval '2 days',
    'cxo','plus_500k','optimiser_remuneration', 50, calcul_score_acquisition('cxo', false, 'plus_500k', 'optimiser_remuneration', 50));
-insert into entreprise_cible (siren, denomination, secteur, effectif) values
-  ('000000001','Cabinet Exemple Expertise','expertise comptable', 45);
+insert into entreprise_cible (numero_entreprise, pays, denomination, secteur, effectif, source) values
+  ('000000001','FR','Cabinet Exemple Expertise','expertise comptable', 45, 'api_recherche_entreprises');
 
 -- 5. Vue : leads que l'agent peut traiter (le filtre de conformité vit dans la base, pas dans l'IA)
 create or replace view leads_acquisition_contactables as
-select l.id_lead, a.seniorite, a.profession_liberale, a.patrimoine_declare, a.score_acquisition,
+select l.id_lead, a.pays, a.groupe_temoin, a.seniorite, a.profession_liberale, a.patrimoine_declare, a.score_acquisition,
        (now()::date - a.date_consentement::date) as age_consentement_jours
 from lead l
 join lead_acquisition a on a.id_lead = l.id_lead
@@ -86,3 +89,66 @@ where l.opt_in_marketing
   and not a.demande_effacement
   and a.date_consentement >= now() - interval '3 years'
   and l.id_utilisateur is null;          -- pas déjà inscrit (sinon agent 2)
+
+
+-- 6. LE RÉSULTAT POUR LE FRONT : l'agent d'hector marche-t-il ?
+--    Nouveaux utilisateurs inscrits depuis le lancement (1er consentement enregistré),
+--    en 3 groupes : venus de l'agent, groupe témoin (même cible, e-mail standard seulement), autres.
+--    Seuils du verdict = hypothèses du brief (30 utilisateurs minimum, +5 points).
+create view agent3_resultat as
+with lancement as (
+  select min(date_consentement)::date as date_lancement from lead_acquisition
+), nouveaux as (
+  select u.id_utilisateur, p.payant,
+         case when exists (select 1 from lead l join lead_acquisition a on a.id_lead = l.id_lead
+                           where l.id_utilisateur = u.id_utilisateur and not a.groupe_temoin) then 'agent'
+              when exists (select 1 from lead l join lead_acquisition a on a.id_lead = l.id_lead
+                           where l.id_utilisateur = u.id_utilisateur and a.groupe_temoin) then 'temoin'
+              else 'autres' end as groupe
+  from utilisateur u
+  join plan p on p.code = u.plan_actuel
+  where u.date_inscription >= (select date_lancement from lancement)
+), chiffres as (
+  select count(*) filter (where groupe = 'agent')                  as nouveaux_agent,
+         count(*) filter (where groupe = 'agent' and payant)       as payants_agent,
+         count(*) filter (where groupe = 'temoin')                 as nouveaux_temoin,
+         count(*) filter (where groupe = 'temoin' and payant)      as payants_temoin,
+         count(*) filter (where groupe = 'autres')                 as nouveaux_autres,
+         count(*) filter (where groupe = 'autres' and payant)      as payants_autres
+  from nouveaux
+), taux as (
+  select c.*,
+         round(100.0 * payants_agent  / nullif(nouveaux_agent, 0), 1)  as taux_agent_pct,
+         round(100.0 * payants_temoin / nullif(nouveaux_temoin, 0), 1) as taux_temoin_pct,
+         round(100.0 * payants_autres / nullif(nouveaux_autres, 0), 1) as taux_autres_pct
+  from chiffres c
+)
+select (select date_lancement from lancement) as date_lancement,
+       payants_agent as nouveaux_payants_agent,            -- la métrique de l'agent
+       nouveaux_agent, taux_agent_pct,
+       nouveaux_autres, taux_autres_pct,
+       taux_agent_pct - taux_autres_pct as ecart_points,
+       nouveaux_temoin, taux_temoin_pct,
+       case when nouveaux_agent < 30 or taux_autres_pct is null then 'Trop tôt'
+            when taux_agent_pct - taux_autres_pct >= 5 then 'L''agent marche'
+            when taux_agent_pct - taux_autres_pct > 0  then 'Pas de différence'
+            else 'L''agent ne marche pas' end as verdict
+from taux;
+
+-- 7. Le même chiffre mois par mois (pour une courbe dans le front)
+create view agent3_resultat_mensuel as
+select date_trunc('month', u.date_inscription)::date as mois,
+       case when a.id_lead is null then 'autres' when a.groupe_temoin then 'temoin' else 'agent' end as groupe,
+       count(distinct u.id_utilisateur) as nouveaux,
+       count(distinct u.id_utilisateur) filter (where p.payant) as payants,
+       round(100.0 * count(distinct u.id_utilisateur) filter (where p.payant)
+             / nullif(count(distinct u.id_utilisateur), 0), 1) as taux_pct
+from utilisateur u
+join plan p on p.code = u.plan_actuel
+left join lead l on l.id_utilisateur = u.id_utilisateur
+left join lead_acquisition a on a.id_lead = l.id_lead
+where u.date_inscription >= (select min(date_consentement)::date from lead_acquisition)
+group by 1, 2
+order by 1, 2;
+
+-- Utilisation dans le front : select * from agent3_resultat;

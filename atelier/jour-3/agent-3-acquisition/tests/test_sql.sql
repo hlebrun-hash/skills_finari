@@ -6,12 +6,12 @@ insert into lead (id_lead, email, source, opt_in_marketing, id_utilisateur) valu
  ('a0000000-0000-0000-0000-000000000007','c7@example.com','linkedin_leadgen', true, null),
  ('a0000000-0000-0000-0000-000000000009','c9@example.com','linkedin_leadgen', true, '11111111-0000-0000-0000-000000000001'),
  ('a0000000-0000-0000-0000-000000000013','c13@example.com','linkedin_leadgen', true, null);
-insert into lead_acquisition (id_lead, campagne, texte_consentement, date_consentement, opposition, demande_effacement, seniorite, profession_liberale, patrimoine_declare, interet_declare, effectif_entreprise, score_acquisition) values
- ('a0000000-0000-0000-0000-000000000002','test','—', now()-interval '1 day', false, false,'cxo', true,'plus_500k','investir',50, null),
- ('a0000000-0000-0000-0000-000000000006','test','oui', now()-interval '1200 days', false, false,'cxo', false,'plus_500k','investir',50, null),
- ('a0000000-0000-0000-0000-000000000007','test','oui', now()-interval '30 days', true, true,'directeur', true,'plus_500k','investir',50, null),
- ('a0000000-0000-0000-0000-000000000009','test','oui', now()-interval '5 days', false, false,'cxo', false,'plus_500k','investir',50, null),
- ('a0000000-0000-0000-0000-000000000013','test','oui', now()-interval '1094 days', false, false,'directeur', false,'50k_500k','investir',50, null);
+insert into lead_acquisition (id_lead, campagne, pays, texte_consentement, date_consentement, opposition, demande_effacement, seniorite, profession_liberale, patrimoine_declare, interet_declare, effectif_entreprise, score_acquisition) values
+ ('a0000000-0000-0000-0000-000000000002','test','FR','—', now()-interval '1 day', false, false,'cxo', true,'plus_500k','investir',50, null),
+ ('a0000000-0000-0000-0000-000000000006','test','FR','oui', now()-interval '1200 days', false, false,'cxo', false,'plus_500k','investir',50, null),
+ ('a0000000-0000-0000-0000-000000000007','test','FR','oui', now()-interval '30 days', true, true,'directeur', true,'plus_500k','investir',50, null),
+ ('a0000000-0000-0000-0000-000000000009','test','FR','oui', now()-interval '5 days', false, false,'cxo', false,'plus_500k','investir',50, null),
+ ('a0000000-0000-0000-0000-000000000013','test','FR','oui', now()-interval '1094 days', false, false,'directeur', false,'50k_500k','investir',50, null);
 
 select 'score des cas (grille)' as test, calcul_score_acquisition(seniorite, profession_liberale, patrimoine_declare, interet_declare, effectif_entreprise) as obtenu
      , score_acquisition as enregistre,
