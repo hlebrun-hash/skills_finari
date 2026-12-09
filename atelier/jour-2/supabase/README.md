@@ -8,6 +8,8 @@
 
 Le modèle papier est dans [`contexte/06-modele-donnees-crm.md`](../../../contexte/06-modele-donnees-crm.md).
 
+**Pour comprendre toute la base (diagramme, pourquoi chaque table et chaque vue, tables de l'agent 3, lecture et écriture des agents), lis [`docs/02-supabase.md`](../../../docs/02-supabase.md).**
+
 ## Le schéma : `schema.sql`
 
 Colle le fichier dans l'éditeur SQL de Supabase et lance-le. Il est rejouable : il efface puis recrée tout (attention aux données saisies à la main).
