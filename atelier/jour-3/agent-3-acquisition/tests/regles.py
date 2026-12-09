@@ -135,3 +135,25 @@ def regles_v2(e):  # noqa: F811  (aiguillage par type)
     if e.get("type") == "commentaire":
         return regles_commentaire(e)
     return _regles_v2_personnes(e)
+
+
+# ---------------------------------------------------------------------------
+# Pré-filtre des entreprises (n8n), ajouté après le test sur de vraies données
+# de l'API Recherche d'entreprises (9 déc.). Une entreprise exclue n'arrive pas à l'IA.
+# ---------------------------------------------------------------------------
+TRANCHE_EFFECTIF_MIN = {"11": 10, "12": 20, "21": 50, "22": 100, "31": 200}
+
+
+def filtre_entreprise(e):
+    """Renvoie la raison d'exclusion, ou None si l'entreprise peut être proposée à l'agent."""
+    if e.get("categorie") != "PME":
+        return "pas une PME (ETI, grand groupe ou inconnu)"
+    if e.get("nature_juridique") == "1000":
+        return "entrepreneur individuel (son nom est une donnée personnelle)"
+    if e.get("est_association") == "true" or str(e.get("nature_juridique", "")).startswith("92"):
+        return "association"
+    if e.get("statut_diffusion") != "O":
+        return "diffusion partielle"
+    if e.get("opposition_diffusion_commerciale") == "true":
+        return "opposée à la prospection commerciale"
+    return None
