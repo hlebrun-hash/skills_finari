@@ -160,6 +160,7 @@ En une phrase pour le jury : *« On ne va pas chercher les dirigeants de PME, on
 - [`fiche-resultat-tests.md`](fiche-resultat-tests.md) : la fiche résultat des tests (chaque cas, attendu, obtenu, échecs et corrections).
 - [`fiche-resultat.md`](fiche-resultat.md) : la fiche résultat sur une page (version en ligne : https://claude.ai/artifact/Y1UgERHJ21QuXmXxg2YSGW).
 - [`cas-de-test.md`](cas-de-test.md) : les 10 cas, à écrire avant le build.
+- [`guide-dust.md`](guide-dust.md) : installer l'agent dans Dust pas à pas (instructions, outils, données, tests).
 - [`instructions-agent.md`](instructions-agent.md) : instructions à coller dans Dust (ou dans le nœud AI Agent de n8n avec Mistral ou Gemini).
 - [`tests/`](tests/) : les 16 cas en JSON, les règles en Python, le lanceur (avec option Mistral) et le test SQL.
 - [`acquisition.sql`](acquisition.sql) : 3 tables, 1 fonction de score et 1 vue à ajouter dans Supabase, sans toucher au `schema.sql` du jour 2.

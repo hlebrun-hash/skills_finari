@@ -34,7 +34,8 @@ def regles_v2(e):
     # 2. Entreprises : pas d'opt-in (ce n'est pas un particulier), seulement l'effectif
     if e.get("type") == "entreprise":
         eff = e.get("effectif")
-        if e.get("pays") not in ZONE or eff is None or eff < 20:
+        if e.get("pays") not in ZONE or eff is None or eff < 20 \
+                or e.get("categorie", "PME") != "PME" or e.get("opposition_prospection"):
             return {"action": "A5_aucune_action", "oui_humain": False}
         return {"action": "A4_partenariat_entreprise", "oui_humain": True}
     # 3. Personnes : l'effacement passe avant tout le reste

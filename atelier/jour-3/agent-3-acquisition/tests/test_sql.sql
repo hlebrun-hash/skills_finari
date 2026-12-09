@@ -46,3 +46,19 @@ select 'aucune colonne pseudo ou texte' as test,
        count(*) as colonnes_interdites, count(*) = 0 as ok
 from information_schema.columns
 where table_name = 'commentaire_social' and column_name in ('pseudo','texte','auteur','nom','email');
+
+-- Entrée de Dust : anonymisée, et les entreprises exclues n'y sont pas
+insert into entreprise_cible (numero_entreprise, pays, denomination, secteur, effectif, source, categorie, opposition_prospection) values
+ ('T-PME','FR','Test PME','avocats',30,'test','PME',false),
+ ('T-OPP','FR','Test opposée','avocats',30,'test','PME',true),
+ ('T-ETI','FR','Test filiale','avocats',30,'test','ETI',false);
+select 'agent3_a_traiter : entreprises' as test,
+       string_agg(id, ',' order by id) as obtenu,
+       string_agg(id, ',' order by id) = '000000001,T-PME' as ok
+from agent3_a_traiter where type = 'entreprise';
+select 'agent3_a_traiter : aucune donnée personnelle' as test,
+       count(*) filter (where entree::text ~* '(email|prenom|example\.com|denomination|pseudo|texte)') as lignes_fautives,
+       count(*) filter (where entree::text ~* '(email|prenom|example\.com|denomination|pseudo|texte)') = 0 as ok
+from agent3_a_traiter;
+select 'agent3_a_traiter : 3 types' as test, string_agg(distinct type, ',') as obtenu,
+       string_agg(distinct type, ',') = 'commentaire,entreprise,personne' as ok from agent3_a_traiter;
