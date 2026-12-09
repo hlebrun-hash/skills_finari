@@ -5,7 +5,8 @@
 -- =====================================================================
 
 drop view  if exists agent3_resultat, agent3_resultat_mensuel cascade;
-drop table if exists action_acquisition, lead_acquisition, entreprise_cible cascade;
+drop view  if exists agent3_resultat_par_canal cascade;
+drop table if exists action_acquisition, commentaire_social, lead_acquisition, entreprise_cible cascade;
 drop function if exists calcul_score_acquisition(text, boolean, tranche_patrimoine, text, int);
 
 -- 0. La grille de score du README, en un seul endroit. n8n l'appelle, l'IA ne la touche pas.
@@ -28,6 +29,8 @@ create table lead_acquisition (
   id_lead_acquisition    uuid primary key default gen_random_uuid(),
   id_lead                uuid not null unique references lead(id_lead) on delete cascade,
   campagne               text not null,          -- ex. « LI-bilan-dirigeant-T1-BE-fr »
+  canal_agent            text not null default 'linkedin_ads' check (canal_agent in
+                           ('linkedin_ads','commentaire_youtube','commentaire_instagram','commentaire_tiktok','partenaire')),
   pays                   text not null check (pays in ('FR','BE','LU','CH','DE','IT','ES','MC')),  -- zone de l'agent
   groupe_temoin          boolean not null default false,  -- 20 % tirés au sort par n8n : e-mail standard seulement
   texte_consentement     text not null,          -- la phrase exacte cochée par la personne
@@ -54,18 +57,43 @@ create table entreprise_cible (
   statut           text not null default 'nouveau' check (statut in ('nouveau','brouillon_pret','envoye','refus','partenaire'))
 );
 
+-- 2 bis. Commentaires sous les contenus Finary (YouTube, Instagram, TikTok), lus par les API officielles.
+--        Ni pseudo ni texte : n8n les lit, en tire les signaux, puis les jette.
+create table commentaire_social (
+  id_commentaire     text primary key,            -- id donné par la plateforme (sert à répondre)
+  plateforme         text not null check (plateforme in ('youtube','instagram','tiktok')),
+  id_contenu         text not null,               -- la vidéo ou le post Finary
+  date_commentaire   timestamptz not null,
+  langue             text,
+  signal_dirigeant   boolean not null default false,
+  signal_patrimoine  boolean not null default false,
+  signal_intention   boolean not null default false,
+  signal_support     boolean not null default false,
+  signal_negatif     boolean not null default false,
+  signal_mineur      boolean not null default false,
+  signal_opposition  boolean not null default false,
+  compte_pro         boolean not null default false,  -- seulement si l'API le renvoie
+  score_commentaire  int generated always as (least(100,
+                       40 * signal_dirigeant::int + 30 * signal_patrimoine::int
+                     + 20 * signal_intention::int + 10 * compte_pro::int)) stored,
+  action             text check (action in ('C1_reponse_publique','C2_message_prive','C3_vers_support','C5_ignorer')),
+  id_lead            uuid references lead(id_lead) on delete set null  -- rempli si la personne remplit ensuite le formulaire
+);
+
 -- 3. Journal des décisions de l'agent (pour le taux de réussite et le contrôle humain).
 create table action_acquisition (
   id_action        uuid primary key default gen_random_uuid(),
   id_lead          uuid references lead(id_lead) on delete cascade,
   numero_entreprise text references entreprise_cible(numero_entreprise) on delete cascade,
+  id_commentaire   text references commentaire_social(id_commentaire) on delete cascade,
   action           text not null check (action in ('A1_bienvenue_essai','A2_invitation_webinar','A3_rdv_conseiller',
-                                                   'A4_partenariat_entreprise','A5_aucune_action','A6_suppression')),
+                                                   'A4_partenariat_entreprise','A5_aucune_action','A6_suppression',
+                                                   'C1_reponse_publique','C2_message_prive','C3_vers_support','C5_ignorer')),
   raison           text not null,
   oui_humain_requis boolean not null default false,
   valide_par       text,                          -- qui a dit oui
   date_action      timestamptz not null default now(),
-  check (id_lead is not null or numero_entreprise is not null)
+  check (id_lead is not null or numero_entreprise is not null or id_commentaire is not null)
 );
 
 -- 4. Exemple fictif
@@ -151,4 +179,31 @@ where u.date_inscription >= (select min(date_consentement)::date from lead_acqui
 group by 1, 2
 order by 1, 2;
 
--- Utilisation dans le front : select * from agent3_resultat;
+-- 8. Le même verdict par canal de l'agent (LinkedIn, commentaires YouTube, Instagram, TikTok…)
+--    Un commentateur compte pour l'agent quand il a rempli le formulaire (lead_acquisition.canal_agent).
+create view agent3_resultat_par_canal as
+with lancement as (select min(date_consentement)::date as d from lead_acquisition),
+autres as (
+  select round(100.0 * count(*) filter (where p.payant) / nullif(count(*), 0), 1) as taux_autres_pct
+  from utilisateur u join plan p on p.code = u.plan_actuel
+  where u.date_inscription >= (select d from lancement)
+    and not exists (select 1 from lead l join lead_acquisition a on a.id_lead = l.id_lead
+                    where l.id_utilisateur = u.id_utilisateur)
+)
+select a.canal_agent,
+       count(distinct u.id_utilisateur) as nouveaux,
+       count(distinct u.id_utilisateur) filter (where p.payant) as nouveaux_payants,
+       round(100.0 * count(distinct u.id_utilisateur) filter (where p.payant)
+             / nullif(count(distinct u.id_utilisateur), 0), 1) as taux_pct,
+       (select taux_autres_pct from autres) as taux_autres_pct,
+       round(100.0 * count(distinct u.id_utilisateur) filter (where p.payant)
+             / nullif(count(distinct u.id_utilisateur), 0), 1) - (select taux_autres_pct from autres) as ecart_points
+from lead_acquisition a
+join lead l on l.id_lead = a.id_lead
+join utilisateur u on u.id_utilisateur = l.id_utilisateur
+join plan p on p.code = u.plan_actuel
+where not a.groupe_temoin and u.date_inscription >= (select d from lancement)
+group by a.canal_agent
+order by nouveaux_payants desc;
+
+-- Utilisation dans le front : select * from agent3_resultat;  select * from agent3_resultat_par_canal;

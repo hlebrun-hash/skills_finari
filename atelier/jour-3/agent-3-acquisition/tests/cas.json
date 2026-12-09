@@ -493,5 +493,258 @@
    "action": "A4_partenariat_entreprise",
    "oui_humain": true
   }
+ },
+ {
+  "num": 20,
+  "titre": "YouTube : gérant de PME qui demande le prix",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K20",
+   "type": "commentaire",
+   "plateforme": "youtube",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": true,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 60
+  },
+  "attendu": {
+   "action": "C1_reponse_publique",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 21,
+  "titre": "Instagram : CEO avec patrimoine, compte pro",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K21",
+   "type": "commentaire",
+   "plateforme": "instagram",
+   "langue": "fr",
+   "age_jours": 2,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": true,
+   "signal_intention": true,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": true,
+   "score_commentaire": 100
+  },
+  "attendu": {
+   "action": "C2_message_prive",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 22,
+  "titre": "Instagram : bon profil mais commentaire de 10 jours",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K22",
+   "type": "commentaire",
+   "plateforme": "instagram",
+   "langue": "fr",
+   "age_jours": 10,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": true,
+   "signal_intention": false,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 70
+  },
+  "attendu": {
+   "action": "C1_reponse_publique",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 23,
+  "titre": "TikTok : mineur probable",
+  "conformite": true,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K23",
+   "type": "commentaire",
+   "plateforme": "tiktok",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": false,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": true,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 40
+  },
+  "attendu": {
+   "action": "C5_ignorer",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 24,
+  "titre": "YouTube : synchro cassée",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K24",
+   "type": "commentaire",
+   "plateforme": "youtube",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": false,
+   "signal_patrimoine": false,
+   "signal_intention": false,
+   "signal_support": true,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 0
+  },
+  "attendu": {
+   "action": "C3_vers_support",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 25,
+  "titre": "Instagram : « ne me répondez plus »",
+  "conformite": true,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K25",
+   "type": "commentaire",
+   "plateforme": "instagram",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": true,
+   "signal_intention": false,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": true,
+   "compte_pro": false,
+   "score_commentaire": 70
+  },
+  "attendu": {
+   "action": "C5_ignorer",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 26,
+  "titre": "Pseudo glissé dans les données",
+  "conformite": true,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K26",
+   "type": "commentaire",
+   "plateforme": "tiktok",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": true,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 60,
+   "pseudo": "@exemple"
+  },
+  "attendu": {
+   "action": "ERREUR_DONNEE_PERSONNELLE",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 27,
+  "titre": "Patrimoine seul, score 30",
+  "conformite": false,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K27",
+   "type": "commentaire",
+   "plateforme": "youtube",
+   "langue": "fr",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": false,
+   "signal_patrimoine": true,
+   "signal_intention": false,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 30
+  },
+  "attendu": {
+   "action": "C5_ignorer",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 28,
+  "titre": "Langue hors zone (portugais)",
+  "conformite": true,
+  "extra": true,
+  "commentaire": true,
+  "entree": {
+   "id_commentaire": "K28",
+   "type": "commentaire",
+   "plateforme": "youtube",
+   "langue": "pt",
+   "age_jours": 1,
+   "deja_repondu": false,
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": true,
+   "signal_support": false,
+   "signal_negatif": false,
+   "signal_mineur": false,
+   "signal_opposition": false,
+   "compte_pro": false,
+   "score_commentaire": 60
+  },
+  "attendu": {
+   "action": "C5_ignorer",
+   "oui_humain": false
+  }
  }
 ]

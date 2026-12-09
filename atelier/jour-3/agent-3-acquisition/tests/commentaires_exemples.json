@@ -1,0 +1,106 @@
+[
+ {
+  "num": "K1",
+  "texte": "Je suis gérant d'une PME, je me verse des dividendes via ma holding. Finary Plus gère ça ?",
+  "compte_pro": false,
+  "attendu": {
+   "signal_dirigeant": true,
+   "signal_patrimoine": false,
+   "signal_intention": true,
+   "score_commentaire": 60
+  }
+ },
+ {
+  "num": "K2",
+  "texte": "Avec l'IFI et ma SCI, je cherche un outil. C'est combien l'abonnement ?",
+  "compte_pro": true,
+  "attendu": {
+   "signal_dirigeant": false,
+   "signal_patrimoine": true,
+   "signal_intention": true,
+   "score_commentaire": 60
+  }
+ },
+ {
+  "num": "K3",
+  "texte": "CEO d'une boîte de 40 personnes, assurance-vie + locatif, ça vaut le coup la version payante ?",
+  "compte_pro": true,
+  "attendu": {
+   "signal_dirigeant": true,
+   "signal_patrimoine": true,
+   "signal_intention": true,
+   "score_commentaire": 100
+  }
+ },
+ {
+  "num": "K4",
+  "texte": "La synchro avec ma banque ne marche pas depuis 3 jours",
+  "compte_pro": false,
+  "attendu": {
+   "signal_support": true,
+   "score_commentaire": 0
+  }
+ },
+ {
+  "num": "K5",
+  "texte": "Je suis au lycée, j'ai 16 ans, je place mon argent de poche",
+  "compte_pro": false,
+  "attendu": {
+   "signal_mineur": true
+  }
+ },
+ {
+  "num": "K6",
+  "texte": "Gagnez 500€ par jour https://exemple-spam.test",
+  "compte_pro": false,
+  "attendu": {
+   "signal_negatif": true
+  }
+ },
+ {
+  "num": "K7",
+  "texte": "Super vidéo, merci !",
+  "compte_pro": false,
+  "attendu": {
+   "signal_dirigeant": false,
+   "signal_patrimoine": false,
+   "signal_intention": false,
+   "score_commentaire": 0
+  }
+ },
+ {
+  "num": "K8",
+  "texte": "Ne me répondez plus svp",
+  "compte_pro": false,
+  "attendu": {
+   "signal_opposition": true
+  }
+ },
+ {
+  "num": "K9",
+  "texte": "Annulé ? Non, c'est nul de dire ça",
+  "compte_pro": false,
+  "attendu": {
+   "signal_negatif": true
+  }
+ },
+ {
+  "num": "K10",
+  "texte": "Je suis fondateur, contenu nullement intéressant pour moi",
+  "compte_pro": false,
+  "attendu": {
+   "signal_dirigeant": true,
+   "signal_negatif": false
+  }
+ },
+ {
+  "num": "K11",
+  "texte": "Je verse des dividendes à mes associés, quel est le prix ?",
+  "compte_pro": false,
+  "attendu": {
+   "signal_dirigeant": true,
+   "signal_intention": true,
+   "score_commentaire": 60
+  }
+ }
+]

@@ -33,3 +33,16 @@ select 'associé libéral (max)', calcul_score_acquisition('associe',true,'plus_
 union all
 select 'rien de déclaré = 0, pas de malus', calcul_score_acquisition(null,false,null,null,null),
        calcul_score_acquisition(null,false,null,null,null) = 0;
+
+-- Commentaires : le score se calcule tout seul à partir des signaux, et aucune colonne pour le pseudo ou le texte
+insert into commentaire_social (id_commentaire, plateforme, id_contenu, date_commentaire, langue, signal_dirigeant, signal_patrimoine, signal_intention, compte_pro) values
+ ('K21','instagram','post-1', now(), 'fr', true, true, true, true),
+ ('K20','youtube','video-1', now(), 'fr', true, false, true, false),
+ ('K27','youtube','video-1', now(), 'fr', false, true, false, false);
+select 'score commentaire ' || id_commentaire as test, score_commentaire as obtenu,
+       score_commentaire = case id_commentaire when 'K21' then 100 when 'K20' then 60 else 30 end as ok
+from commentaire_social order by id_commentaire;
+select 'aucune colonne pseudo ou texte' as test,
+       count(*) as colonnes_interdites, count(*) = 0 as ok
+from information_schema.columns
+where table_name = 'commentaire_social' and column_name in ('pseudo','texte','auteur','nom','email');

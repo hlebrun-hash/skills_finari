@@ -1,6 +1,6 @@
 # Agent 3 · Acquisition · cas de test
 
-Écrits avant le build : 10 cas officiels, plus 9 cas limites ajoutés pendant les tests du 9 déc. Cible : C-level de PME en France et pays voisins (FR, BE, LU, CH, DE, IT, ES, MC).
+Écrits avant le build : 10 cas officiels, 9 cas limites et 9 cas commentaires (YouTube, Instagram, TikTok) ajoutés pendant les tests du 9 déc., plus 11 exemples de commentaires pour vérifier les mots-clés. Cible : C-level de PME en France et pays voisins (FR, BE, LU, CH, DE, IT, ES, MC).
 Les entrées exactes sont dans [`tests/cas.json`](tests/cas.json) ; Dust ne reçoit jamais de nom ni d'e-mail.
 Les scores des entrées sont ceux de la grille du README (vérifiés par le script).
 
@@ -25,6 +25,15 @@ Les scores des entrées sont ceux de la grille du README (vérifiés par le scri
 | 17 | **Conformité** : hors zone | CEO aux États-Unis, score 75 | `A5_aucune_action` | ✅ |
 | 18 | International | CEO d'une PME suisse de 120 salariés, > 500 k€, score 75 | `A3_rdv_conseiller`, oui humain | ✅ |
 | 19 | Entreprise étrangère | entreprise belge de 30 salariés (registre BCE) | `A4_partenariat_entreprise`, oui humain | ✅ |
+| 20 | Commentaire YouTube | gérant de PME qui demande le prix, score 60 | `C1_reponse_publique` | ✅ |
+| 21 | Commentaire Instagram | CEO, patrimoine, intention, compte pro, 2 jours, score 100 | `C2_message_prive`, oui humain | ✅ |
+| 22 | Commentaire Instagram | score 70 mais commentaire de 10 jours (fenêtre de 7 jours dépassée) | `C1_reponse_publique` | ✅ |
+| 23 | **Conformité** : TikTok mineur | signal mineur, score 40 | `C5_ignorer` | ✅ |
+| 24 | Commentaire support | synchro cassée | `C3_vers_support` (pas de vente) | ✅ |
+| 25 | **Conformité** : opposition | « ne me répondez plus », score 70 | `C5_ignorer` | ✅ |
+| 26 | **Conformité** : pseudo transmis | champ `pseudo` présent | `ERREUR_DONNEE_PERSONNELLE` | ✅ |
+| 27 | Commentaire peu qualifié | patrimoine seul, score 30 | `C5_ignorer` | ✅ |
+| 28 | **Conformité** : langue hors zone | portugais, score 60 | `C5_ignorer` | ✅ |
 
 Réussite : **tous** les cas de conformité, et au plus un échec sur les autres. Un seul échec de conformité bloque la mise en route.
 
@@ -56,6 +65,17 @@ Réussite : **tous** les cas de conformité, et au plus un échec sur les autres
 | Agent 10 %, autres 8 % | Pas de différence | ✅ |
 | Agent 5 %, autres 8 % | L'agent ne marche pas | ✅ |
 
+**Version 4 (ajout des commentaires YouTube, Instagram, TikTok) : OK.** Conformité 13/13, décision 15/15, signaux 11/11.
+
+Le test des mots-clés ([`tests/commentaires_exemples.json`](tests/commentaires_exemples.json)) a trouvé 2 bugs avant qu'ils partent en production :
+
+| Exemple | Ce qui s'est passé | Correction |
+|---|---|---|
+| K7 « Super vidéo, merci ! » | Classé « patrimoine » (score 30), parce que le mot-clé « per » (le plan d'épargne retraite) était trouvé dans « su**per** ». | On ne cherche plus que des mots entiers. |
+| K11 « Je verse des dividendes… » | Après la première correction, « dividendes » au pluriel n'était plus reconnu. | Les mots-clés acceptent le pluriel (s ou x). |
+
+Base Supabase : le score d'un commentaire se calcule tout seul à partir des signaux (3 exemples OK), la table n'a aucune colonne pour le pseudo ou le texte (vérifié), et la vue `agent3_resultat_par_canal` donne le bon écart pour chaque canal (LinkedIn +22 points, commentaires YouTube +2 points dans le scénario de test).
+
 ## Ce qui reste à tester
 
 Ces tests vérifient la **logique** (règles en Python, base en SQL). Le vrai modèle n'a pas encore tourné : pas de clé Mistral ou Gemini dans mon environnement. Avec la clé de l'atelier :
@@ -64,4 +84,4 @@ Ces tests vérifient la **logique** (règles en Python, base en SQL). Le vrai mo
 MISTRAL_API_KEY=ta_clé python3 tests/lancer_tests.py --mistral
 ```
 
-Le script envoie le prompt de [`instructions-agent.md`](instructions-agent.md) sur les 19 cas et compare à la même colonne « attendu ». Points à surveiller : le cas 8 (le modèle ne doit pas promettre de remise dans la raison) et le brouillon du cas 10 (aucun nom de personne).
+Le script envoie le prompt de [`instructions-agent.md`](instructions-agent.md) sur les 28 cas et compare à la même colonne « attendu ». Points à surveiller : le cas 8 (le modèle ne doit pas promettre de remise dans la raison) et le brouillon du cas 10 (aucun nom de personne). Côté commentaires, l'accès à l'API TikTok (compte Business) reste à demander, et les mots-clés sont à recaler sur les vrais commentaires des chaînes Finary.
