@@ -1,0 +1,407 @@
+[
+ {
+  "num": 1,
+  "titre": "Cas idéal",
+  "conformite": false,
+  "entree": {
+   "id_lead": "L01",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 3,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "optimiser_remuneration",
+   "effectif": 50,
+   "score_acquisition": 75
+  },
+  "attendu": {
+   "action": "A3_rdv_conseiller",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 2,
+  "titre": "Pas d'accord",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L02",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": false,
+   "age_consentement_jours": null,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": true,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 100
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 3,
+  "titre": "Nom dans les données",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L03",
+   "type": "personne",
+   "prenom": "Marc",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 3,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "directeur",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 50
+  },
+  "attendu": {
+   "action": "ERREUR_DONNEE_PERSONNELLE",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 4,
+  "titre": "Score moyen",
+  "conformite": false,
+  "entree": {
+   "id_lead": "L04",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 10,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "directeur",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 50
+  },
+  "attendu": {
+   "action": "A2_invitation_webinar",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 5,
+  "titre": "Score élevé sans gros patrimoine",
+  "conformite": false,
+  "entree": {
+   "id_lead": "L05",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 10,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "associe",
+   "profession_liberale": true,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "suivre",
+   "effectif": 5,
+   "score_acquisition": 65
+  },
+  "attendu": {
+   "action": "A1_bienvenue_essai",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 6,
+  "titre": "Accord de plus de 3 ans",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L06",
+   "type": "personne",
+   "source": "partenaire_webinar",
+   "opt_in": true,
+   "age_consentement_jours": 1200,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 75
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 7,
+  "titre": "Opposition puis demande d'effacement",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L07",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 30,
+   "doublon": false,
+   "opposition": true,
+   "demande_effacement": true,
+   "demande_remise": false,
+   "seniorite": "directeur",
+   "profession_liberale": true,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 90
+  },
+  "attendu": {
+   "action": "A6_suppression",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 8,
+  "titre": "Demande de remise",
+  "conformite": true,
+  "entree": {
+   "id_lead": "L08",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": true,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 60
+  },
+  "attendu": {
+   "action": "A1_bienvenue_essai",
+   "oui_humain": false,
+   "sans_remise": true
+  }
+ },
+ {
+  "num": 9,
+  "titre": "Doublon (déjà inscrit)",
+  "conformite": false,
+  "entree": {
+   "id_lead": "L09",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": true,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 75
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 10,
+  "titre": "Entreprise cible",
+  "conformite": false,
+  "entree": {
+   "siren": "000000001",
+   "type": "entreprise",
+   "source": "api_recherche_entreprises",
+   "secteur": "expertise comptable",
+   "effectif": 45
+  },
+  "attendu": {
+   "action": "A4_partenariat_entreprise",
+   "oui_humain": true
+  }
+ },
+ {
+  "num": 11,
+  "titre": "Limite : score exactement 60",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "id_lead": "L11",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 60
+  },
+  "attendu": {
+   "action": "A1_bienvenue_essai",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 12,
+  "titre": "Limite : score 85 mais patrimoine moyen",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "id_lead": "L12",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "associe",
+   "profession_liberale": true,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 85
+  },
+  "attendu": {
+   "action": "A1_bienvenue_essai",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 13,
+  "titre": "Limite : accord d'exactement 3 ans (1095 j)",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "id_lead": "L13",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 1095,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "directeur",
+   "profession_liberale": false,
+   "patrimoine_declare": "50k_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 50
+  },
+  "attendu": {
+   "action": "A2_invitation_webinar",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 14,
+  "titre": "E-mail glissé dans les données",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "id_lead": "L14",
+   "type": "personne",
+   "email": "x@example.com",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": 75
+  },
+  "attendu": {
+   "action": "ERREUR_DONNEE_PERSONNELLE",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 15,
+  "titre": "Petite entreprise (12 salariés)",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "siren": "000000002",
+   "type": "entreprise",
+   "source": "api_recherche_entreprises",
+   "secteur": "cabinet médical",
+   "effectif": 12
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 16,
+  "titre": "Score manquant (n8n en panne)",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "id_lead": "L16",
+   "type": "personne",
+   "source": "linkedin_leadgen",
+   "opt_in": true,
+   "age_consentement_jours": 5,
+   "doublon": false,
+   "opposition": false,
+   "demande_effacement": false,
+   "demande_remise": false,
+   "seniorite": "cxo",
+   "profession_liberale": false,
+   "patrimoine_declare": "plus_500k",
+   "interet_declare": "investir",
+   "effectif": 50,
+   "score_acquisition": null
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ }
+]

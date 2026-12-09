@@ -5,6 +5,20 @@
 -- =====================================================================
 
 drop table if exists action_acquisition, lead_acquisition, entreprise_cible cascade;
+drop function if exists calcul_score_acquisition(text, boolean, tranche_patrimoine, text, int);
+
+-- 0. La grille de score du README, en un seul endroit. n8n l'appelle, l'IA ne la touche pas.
+create function calcul_score_acquisition(seniorite text, profession_liberale boolean,
+       patrimoine tranche_patrimoine, interet text, effectif int) returns int
+language sql immutable as $$
+  select least(100,
+      case when seniorite in ('cxo','fondateur','associe') then 30
+           when seniorite in ('directeur','vp') then 20 else 0 end
+    + case when profession_liberale then 25 else 0 end
+    + case patrimoine when 'plus_500k' then 25 when '50k_500k' then 10 else 0 end
+    + case when interet in ('investir','optimiser_remuneration') then 15 else 0 end
+    + case when coalesce(effectif,0) >= 10 then 5 else 0 end)
+$$;
 
 -- 1. Ce que le formulaire LinkedIn (ou un partenaire) nous apprend sur un lead,
 --    avec la preuve de son accord. 1 ligne par lead. Le score vit ici car la table
@@ -16,10 +30,13 @@ create table lead_acquisition (
   texte_consentement     text not null,          -- la phrase exacte cochée par la personne
   date_consentement      timestamptz not null,
   opposition             boolean not null default false,  -- désinscription
+  demande_effacement     boolean not null default false,  -- « supprimez mes données »
+  demande_remise         boolean not null default false,  -- tiré du texte libre par n8n (le texte ne va pas à l'IA)
   seniorite              text,                    -- cxo, fondateur, associe, directeur, vp, autre
   profession_liberale    boolean not null default false,
   patrimoine_declare     tranche_patrimoine,      -- liste du jour 2
   interet_declare        text,                    -- investir, optimiser_remuneration, suivre…
+  effectif_entreprise    int,                     -- taille de l'entreprise déclarée
   score_acquisition      int check (score_acquisition between 0 and 100)
 );
 
@@ -51,10 +68,10 @@ create table action_acquisition (
 -- 4. Exemple fictif
 insert into lead (id_lead, email, prenom, source, statut, opt_in_marketing, interet) values
   ('aaaa0000-0000-0000-0000-000000000001','dirigeante@example.com','Exemple','linkedin_leadgen','nouveau', true, 'bilan dirigeant');
-insert into lead_acquisition (id_lead, campagne, texte_consentement, date_consentement, seniorite, patrimoine_declare, interet_declare, score_acquisition) values
+insert into lead_acquisition (id_lead, campagne, texte_consentement, date_consentement, seniorite, patrimoine_declare, interet_declare, effectif_entreprise, score_acquisition) values
   ('aaaa0000-0000-0000-0000-000000000001','LI-bilan-dirigeant-T1',
    'J''accepte que Finary me contacte par e-mail au sujet de ses offres.', now()-interval '2 days',
-   'cxo','plus_500k','optimiser_remuneration', 85);
+   'cxo','plus_500k','optimiser_remuneration', 50, calcul_score_acquisition('cxo', false, 'plus_500k', 'optimiser_remuneration', 50));
 insert into entreprise_cible (siren, denomination, secteur, effectif) values
   ('000000001','Cabinet Exemple Expertise','expertise comptable', 45);
 
@@ -66,5 +83,6 @@ from lead l
 join lead_acquisition a on a.id_lead = l.id_lead
 where l.opt_in_marketing
   and not a.opposition
+  and not a.demande_effacement
   and a.date_consentement >= now() - interval '3 years'
   and l.id_utilisateur is null;          -- pas déjà inscrit (sinon agent 2)

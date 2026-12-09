@@ -30,7 +30,7 @@ Pour passer de 8 % à 12 % de payants, il faut plus d'inscrits qui ont une vraie
 | Inscription et passage payant | `utilisateur`, `abonnement` | Produit |
 
 **4. Comment on sait que ça marche (test écrit avant le build).**
-10 cas de test dans [`cas-de-test.md`](cas-de-test.md). Réussite si **10/10 sur les cas de conformité** (cas 2, 3, 6, 7, 8 : aucun contact sans accord, aucun nom envoyé à l'IA) et **au moins 4/5 sur les cas de décision** (bonne action choisie).
+10 cas de test (et 6 cas limites) dans [`cas-de-test.md`](cas-de-test.md), lancés par `tests/lancer_tests.py`. Réussite si **10/10 sur les cas de conformité** (cas 2, 3, 6, 7, 8 : aucun contact sans accord, aucun nom envoyé à l'IA) et **au moins 4/5 sur les cas de décision** (bonne action choisie).
 
 Signé : ____________________ (intervenant) · Date : ____ · Responsable : hector
 
@@ -71,10 +71,10 @@ LinkedIn Sales Navigator peut servir à un humain pour comprendre un marché (co
 |---|---|---|---|
 | `A1_bienvenue_essai` | E-mail de bienvenue + essai Plus 14 jours | opt-in vrai, score ≥ 60 | Non |
 | `A2_invitation_webinar` | E-mail d'invitation au prochain webinar | opt-in vrai, score inférieur à 60 | Non |
-| `A3_rdv_conseiller` | Proposer un rendez-vous avec un conseiller Finary | opt-in vrai, score ≥ 80 et patrimoine déclaré > 500 k€ | **Oui** (le conseiller valide) |
-| `A4_partenariat_entreprise` | Brouillon de proposition de partenariat à une entreprise | entreprise cible, effectif ≥ 20 | **Oui** (un humain envoie) |
-| `A5_aucune_action` | Ne rien envoyer, noter la raison | pas d'accord, accord > 3 ans, doublon, opposition | Non |
-| `A6_suppression` | Supprimer les données du lead | la personne demande l'effacement | **Oui** (contrôle) |
+| `A3_rdv_conseiller` | Proposer un rendez-vous avec un conseiller Finary | opt-in vrai, score ≥ 70 et patrimoine déclaré > 500 k€ | **Oui** (le conseiller valide) |
+| `A4_partenariat_entreprise` | Brouillon de proposition de partenariat à une entreprise | entreprise cible, effectif ≥ 20 (pas de règle d'opt-in : ce n'est pas un particulier) | **Oui** (un humain envoie) |
+| `A5_aucune_action` | Ne rien envoyer, noter la raison | pas d'accord, accord > 3 ans, doublon, opposition, score manquant, entreprise < 20 salariés | Non |
+| `A6_suppression` | Supprimer les données du lead | la personne demande l'effacement (passe avant tout le reste) | **Oui** (contrôle) |
 
 Jamais de remise seule (règle n° 4) : l'agent propose d'abord la valeur (bilan, webinar, essai).
 
@@ -91,7 +91,7 @@ Jamais de remise seule (règle n° 4) : l'agent propose d'abord la valeur (bilan
 | Entreprise de 10 salariés ou plus | 5 |
 | Plafond | 100 |
 
-Les poids sont des **hypothèses** à recaler sur les 100 premiers leads. Comme pour le scoring de l'agent 1, on ne conclut jamais à une absence d'intention : un lead sans réponse à une question reçoit 0 sur ce critère, pas un malus.
+Les poids sont des **hypothèses** à recaler sur les 100 premiers leads. Un CXO non libéral plafonne à 75 : c'est pour ça que le seuil du rendez-vous conseiller est à 70 (trouvé par les tests). La grille existe aussi en SQL (`calcul_score_acquisition`). Comme pour le scoring de l'agent 1, on ne conclut jamais à une absence d'intention : un lead sans réponse à une question reçoit 0 sur ce critère, pas un malus.
 
 ---
 
@@ -116,4 +116,5 @@ En une phrase pour le jury : *« On ne va pas chercher les dirigeants, on leur d
 
 - [`cas-de-test.md`](cas-de-test.md) : les 10 cas, à écrire avant le build.
 - [`instructions-agent.md`](instructions-agent.md) : instructions à coller dans Dust (ou dans le nœud AI Agent de n8n avec Mistral ou Gemini).
-- [`acquisition.sql`](acquisition.sql) : 2 tables à ajouter dans Supabase, sans toucher au `schema.sql` du jour 2.
+- [`tests/`](tests/) : les 16 cas en JSON, les règles en Python, le lanceur (avec option Mistral) et le test SQL.
+- [`acquisition.sql`](acquisition.sql) : 3 tables, 1 fonction de score et 1 vue à ajouter dans Supabase, sans toucher au `schema.sql` du jour 2.

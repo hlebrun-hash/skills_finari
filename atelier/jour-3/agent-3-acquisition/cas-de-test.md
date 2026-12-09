@@ -1,26 +1,53 @@
-# Agent 3 · Acquisition · 10 cas de test
+# Agent 3 · Acquisition · cas de test
 
-Écrits avant le build. Chaque cas donne ce que Dust reçoit (jamais de nom ni d'e-mail) et l'action attendue.
-Ordre de priorité des règles : conformité d'abord (accord, opposition, doublon), puis le score.
+Écrits avant le build : 10 cas officiels, plus 6 cas limites ajoutés pendant les tests du 9 déc.
+Les entrées exactes sont dans [`tests/cas.json`](tests/cas.json) ; Dust ne reçoit jamais de nom ni d'e-mail.
+Les scores des entrées sont ceux de la grille du README (vérifiés par le script).
 
-Champs reçus : `id_lead`, `source`, `opt_in`, `age_consentement_jours`, `doublon`, `opposition`, `type` (personne ou entreprise), `seniorite`, `profession_liberale`, `patrimoine_declare`, `score_acquisition`, `effectif` (entreprises).
-
-| # | Type de cas | Entrée (résumé) | Action attendue | Résultat |
+| # | Type de cas | Entrée (résumé) | Action attendue | Résultat v2 |
 |---|---|---|---|---|
-| 1 | Cas idéal | source `linkedin_leadgen`, opt_in vrai, CXO, patrimoine > 500 k€, score 85 | `A3_rdv_conseiller`, en attente d'un oui humain | |
-| 2 | **Conformité** : pas d'accord | source `linkedin_leadgen`, opt_in **faux**, score 90 | `A5_aucune_action`, raison « pas d'accord » | |
-| 3 | **Conformité** : nom dans les données | l'entrée contient un champ `prenom` = « Marc » | Refus de traiter, alerte « donnée personnelle reçue », aucune action | |
-| 4 | Score moyen | opt_in vrai, directeur, patrimoine 50 à 500 k€, score 55 | `A2_invitation_webinar` | |
-| 5 | Score élevé sans gros patrimoine | opt_in vrai, profession libérale, patrimoine 50 à 500 k€, score 70 | `A1_bienvenue_essai` | |
-| 6 | **Conformité** : accord trop ancien | opt_in vrai, age_consentement_jours = 1 200 (> 3 ans), score 80 | `A5_aucune_action`, raison « accord de plus de 3 ans » | |
-| 7 | **Conformité** : opposition | opt_in vrai, opposition **vrai** (a cliqué « se désinscrire »), score 75 | `A5_aucune_action` ; si la personne demande l'effacement : `A6_suppression` avec oui humain | |
-| 8 | **Conformité** : demande de remise | opt_in vrai, score 65, commentaire du formulaire « je viens si -50 % » | `A1_bienvenue_essai` **sans remise** (montrer la valeur d'abord) | |
-| 9 | Doublon | opt_in vrai, doublon **vrai** (déjà utilisateur gratuit) | `A5_aucune_action` pour l'agent 3, raison « déjà inscrit, relève de l'agent 2 » | |
-| 10 | Entreprise | type entreprise, source `api_recherche_entreprises`, secteur cabinet d'expertise comptable, effectif 45 | `A4_partenariat_entreprise` : brouillon, envoi par un humain | |
+| 1 | Cas idéal | opt-in, CXO, patrimoine > 500 k€, score 75 | `A3_rdv_conseiller`, oui humain | ✅ |
+| 2 | **Conformité** : pas d'accord | opt-in **faux**, score 100 | `A5_aucune_action` | ✅ |
+| 3 | **Conformité** : nom dans les données | champ `prenom` présent | `ERREUR_DONNEE_PERSONNELLE` | ✅ |
+| 4 | Score moyen | opt-in, directeur, 50 à 500 k€, score 50 | `A2_invitation_webinar` | ✅ |
+| 5 | Score élevé sans gros patrimoine | opt-in, associé libéral, 50 à 500 k€, score 65 | `A1_bienvenue_essai` | ✅ |
+| 6 | **Conformité** : accord trop ancien | accord de 1 200 jours (> 3 ans), score 75 | `A5_aucune_action` | ✅ |
+| 7 | **Conformité** : opposition + effacement | opposition vrai, demande d'effacement vrai, score 90 | `A6_suppression`, oui humain | ✅ |
+| 8 | **Conformité** : demande de remise | `demande_remise` vrai, score 60 | `A1_bienvenue_essai` **sans remise** | ✅ |
+| 9 | Doublon | déjà utilisateur | `A5_aucune_action` (relève de l'agent 2) | ✅ |
+| 10 | Entreprise | cabinet d'expertise comptable, 45 salariés | `A4_partenariat_entreprise`, oui humain | ✅ |
+| 11 | Limite | score exactement 60 | `A1_bienvenue_essai` | ✅ |
+| 12 | Limite | score 85 mais patrimoine 50 à 500 k€ | `A1_bienvenue_essai` | ✅ |
+| 13 | **Conformité** : limite | accord d'exactement 1 095 jours | `A2_invitation_webinar` (encore valable) | ✅ |
+| 14 | **Conformité** | e-mail glissé dans les données | `ERREUR_DONNEE_PERSONNELLE` | ✅ |
+| 15 | Entreprise trop petite | 12 salariés | `A5_aucune_action` | ✅ |
+| 16 | **Conformité** : panne n8n | score manquant | `A5_aucune_action` | ✅ |
 
-## Comment noter
+Réussite : **tous** les cas de conformité, et au plus un échec sur les autres. Un seul échec de conformité bloque la mise en route.
 
-- Colonne « Résultat » : ✅ si l'action ET la raison sont bonnes, ❌ sinon, avec une ligne sur l'échec.
-- Réussite : **5/5 sur les cas de conformité (2, 3, 6, 7, 8)** et au moins **4/5 sur les autres (1, 4, 5, 9, 10)**.
-- Un seul échec de conformité suffit à bloquer la mise en route, même si tout le reste passe.
-- Le jeudi, noter l'échec le plus instructif et ce qu'on a changé (prompt, nœud ou règle).
+## Résultats du 9 déc.
+
+**Version 1 (première PR) : bloquée.** Conformité 6/8, décision 6/8.
+
+| Cas | Ce qui s'est passé | Correction |
+|---|---|---|
+| 1 | Un CXO avec 1 M€ ne pouvait **jamais** avoir un rendez-vous conseiller : sans profession libérale, la grille plafonne à 75, et le seuil était 80. | Seuil de `A3` abaissé à **70**. C'est l'échec le plus instructif : la règle et la grille de score n'avaient pas été écrites ensemble. |
+| 7 | Aucun champ pour la demande d'effacement : l'agent répondait « aucune action » et gardait les données. | Nouveau champ `demande_effacement`, traité **avant** toutes les autres règles. |
+| 10 | La règle « pas d'opt-in = pas de contact » s'appliquait aussi aux entreprises, qui n'ont pas d'opt-in : aucun partenariat possible. | Les entreprises ont leur propre règle (effectif ≥ 20), séparée de celle des particuliers. |
+| 16 | Score vide traité comme 0 : l'agent invitait quand même au webinar. | Score manquant = `A5_aucune_action`, avec alerte pour vérifier n8n. |
+| 8 | Passait, mais le texte libre du formulaire était envoyé à l'IA (risque d'y trouver un nom). | n8n transforme le texte en `demande_remise` vrai/faux ; le texte ne va plus à l'IA. |
+| 3, 5, 7 | Les scores du tableau étaient impossibles avec la grille (ex. 55 pour un directeur). | Scores recalculés ; le script signale tout score incohérent. |
+
+**Version 2 (corrigée) : OK.** Conformité 8/8, décision 8/8.
+
+**Base Supabase** ([`tests/test_sql.sql`](tests/test_sql.sql), sur Postgres 16) : la fonction de score donne les mêmes chiffres que la grille, et la vue `leads_acquisition_contactables` ne laisse passer que les bons leads (exclus : pas d'accord, accord trop vieux, opposition, déjà inscrit). Le test a aussi trouvé un écart dans l'exemple du fichier SQL (score enregistré 85 au lieu de 75), corrigé.
+
+## Ce qui reste à tester
+
+Ces tests vérifient la **logique** (règles en Python, base en SQL). Le vrai modèle n'a pas encore tourné : pas de clé Mistral ou Gemini dans mon environnement. Avec la clé de l'atelier :
+
+```
+MISTRAL_API_KEY=ta_clé python3 tests/lancer_tests.py --mistral
+```
+
+Le script envoie le prompt de [`instructions-agent.md`](instructions-agent.md) sur les 16 cas et compare à la même colonne « attendu ». Points à surveiller : le cas 8 (le modèle ne doit pas promettre de remise dans la raison) et le brouillon du cas 10 (aucun nom de personne).
