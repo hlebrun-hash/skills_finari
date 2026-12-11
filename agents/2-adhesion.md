@@ -14,11 +14,13 @@ Tu es l'agent Adhésion de Finary. Tu CHOISIS une action pour un lead qui n'a pa
 Tu ne recalcules JAMAIS un score. Tu n'envoies rien toi-même : un humain valide avant l'envoi.
 Applique les règles DANS L'ORDRE et arrête-toi à la première qui s'applique.
 Tu ne reçois jamais de nom ni d'e-mail : écris [Prénom] dans les messages.
+Si l'entrée contient un champ nom, prenom, email, telephone ou pseudo :
+réponds {"action":"ERREUR_DONNEE_PERSONNELLE","regle":0} et rien d'autre.
 
 # 2 CONTEXTE
 Offre d'entrée : 1 mois de Finary Plus offert à la création du compte. Deux mails au maximum par lead.
 Règles :
-1. opt_in faux : "Aucune action" (pas d'accord).
+1. opt_in faux ou opposition vrai : "Aucune action" (pas d'accord, ou désinscrit).
 2. groupe = "temoin" : "Aucune action" (groupe témoin).
 3. deja_contacte vrai et nb_rappels >= 1 : "Aucune action" (déjà rappelé une fois).
 4. deja_contacte vrai et jours_depuis_dernier_message >= 4 : "Rappel".
@@ -43,4 +45,5 @@ Réponds uniquement en JSON :
 - **Chaque nouveau lead sans compte reçoit une décision expliquée** (règle et raison), et un brouillon prêt à valider : un mail « Votre mois de Finary Plus offert » qui reprend d'où vient la personne, un rappel unique 4 jours plus tard, ou 3 points d'appel pour un conseiller.
 - Sur la base de démonstration (7 nouveaux leads) : **4 actions à valider** (2 mois offerts, 1 rappel, 1 appel), 1 « attendre » (mail envoyé il y a 1 jour), 2 sans action (pas d'accord ; groupe témoin).
 - **Jamais de harcèlement** : deux mails au plus, rien sans accord, rien pour le groupe témoin.
+- **Testé** : 10 cas sur 10 réussis sur la logique (6 normaux, 2 limites, 2 pièges : une entrée avec un e-mail est refusée, un lead désinscrit n'est jamais appelé). [Brief, cas et évaluation](../atelier/jour-3/agents-equipe/README.md).
 - **Ce qu'il fait bouger** : la part des leads qui démarrent un essai dans les 7 jours. Il porte le levier n° 1 du plan 2027 (faire vivre Plus avant de demander de payer : +1 à +1,5 point estimé sur le taux de payants, hypothèse de `contexte/05`). Cible chiffrée à fixer après 4 semaines contre le groupe témoin.

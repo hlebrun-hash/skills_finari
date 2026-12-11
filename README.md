@@ -76,22 +76,23 @@ Point de départ (sources publiques, récap du jour 1) : environ 850 000 utilisa
 rendus/                       le rendu de chaque jour, avec les critères des slides (commence ici)
 agents/                       un fichier par agent : problématique, prompt, résultat
 docs/02-supabase.md           la base : diagramme, tables, vues, lecture et écriture des agents
-contexte/                     l'analyse du client Finary (AARRR, entretien, brief, analyse complète, pari, modèle)
+contexte/                     l'analyse du client Finary (AARRR, entretien, brief, analyse complète, pari, modèle, teardown)
 atelier/
   jour-1/                     slides et récap du jour 1
-  jour-2/                     exercice du jour 2, modèle visuel, supabase/schema.sql
+  jour-2/                     exercice du jour 2, modèle visuel, supabase/schema.sql, forecast/ (brut et nettoyé)
   jour-3/agent-3-acquisition/ construction de l'agent Acquisition : brief, SQL, 30 cas de test, guide Dust, test réel
+  jour-3/agents-equipe/       briefs et 10 cas de test des agents Adhésion, Conversion, Rétention
 finary-tool-builder/          un skill Claude qui connaît Finary et pose les 4 questions avant de construire
 ```
 
 ## Essayer
 
 1. **La base** : dans l'éditeur SQL de Supabase, lancer [`schema.sql`](atelier/jour-2/supabase/schema.sql) puis [`acquisition.sql`](atelier/jour-3/agent-3-acquisition/acquisition.sql), puis `select * from gratuits_a_payer;`.
-2. **Les tests de l'agent Acquisition** (Python 3, sans dépendance) : `cd atelier/jour-3/agent-3-acquisition/tests && python3 lancer_tests.py`. Résultat attendu : `Verdict : OK`.
+2. **Les tests de l'agent Acquisition** (Python 3, sans dépendance) : `cd atelier/jour-3/agent-3-acquisition/tests && python3 lancer_tests.py`. Résultat attendu : `Verdict : OK`. Même chose pour les agents 2 à 4 : `cd atelier/jour-3/agents-equipe/tests && python3 lancer_tests.py` (30 sur 30).
 3. **Le skill** : voir [`finary-tool-builder/README.md`](finary-tool-builder/README.md).
 
 ## À savoir
 
 - Les chiffres publics sont datés et sourcés ; tout ce qui est estimé porte la mention « hypothèse » ou « notre estimation ».
 - Aucune clé (Supabase, Gemini, Mistral) dans le dépôt : elles restent dans n8n et Dust.
-- Ce qui manque encore est listé à la fin de chaque rendu (teardown du jour 1, forecast du jour 2, briefs et tests des agents 2 à 4).
+- Le teardown du jour 1, le forecast du jour 2 et les briefs et tests des agents 2 à 4 ont été générés le 11 décembre pour coller au contexte : données fictives, hypothèses marquées. Reste à écrire : le prénom des responsables des agents 2 à 4.

@@ -25,7 +25,7 @@ Critères repris des slides du jour 1 (checkpoint 1, « What I listen for ») et
 | L'interview du CEO (questions dont la réponse est un chiffre) | 14 questions et réponses estimées | [02-questions-entretien.md](../contexte/02-questions-entretien.md) |
 | Le pari et ses hypothèses (récap J1 : « les 8 % sur quelle base ? les 12 %, combien de payants et quel revenu ? ») | Analyse complète | [05-objectif-conversion-8-a-12.md](../contexte/05-objectif-conversion-8-a-12.md) |
 | Pitch de 2 minutes et défense de la métrique | Texte à lire et réponses aux « pourquoi pas… » | [04-analyse-client-d2c-complete.md](../contexte/04-analyse-client-d2c-complete.md#pitch-de-2-minutes) |
-| Teardown augmenté avec un agent de recherche Dust (ce que l'IA a corrigé, ce qu'elle a inventé) | **Pas dans le dépôt** | À ajouter par l'équipe |
+| Teardown augmenté avec un agent de recherche (ce que l'IA a corrigé, ce qu'elle a inventé) | 6 corrections et 5 inventions repérées, sources datées (fait avec Claude et une recherche web, à rejouer dans Dust) | [07-teardown-ia.md](../contexte/07-teardown-ia.md) |
 
 ## Le business sur une page
 
