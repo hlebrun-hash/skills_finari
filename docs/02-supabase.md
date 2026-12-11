@@ -209,8 +209,8 @@ Une vue est une requête sauvegardée qu'on lit comme une table (`select * from 
 
 | Vue | Ce qu'elle répond | Qui la lit |
 |---|---|---|
-| `taux_payants` | Le taux de payants : payants ÷ actifs des 30 derniers jours. C'est le suivi du 8 % → 12 %. | Le CEO, l'agent 5 (Pilote hebdo) |
-| `gratuits_a_payer` | **La question du pari** : les gratuits qu'on a le droit de contacter, classés par score, avec **quand** les contacter (maintenant, cette semaine, attendre un signal, ou réparer la synchro d'abord) | Les agents 1 et 2 |
+| `taux_payants` | Le taux de payants : payants ÷ actifs des 30 derniers jours. C'est le suivi du 8 % → 12 %. | Le CEO |
+| `gratuits_a_payer` | **La question du pari** : les gratuits qu'on a le droit de contacter, classés par score, avec **quand** les contacter (maintenant, cette semaine, attendre un signal, ou réparer la synchro d'abord) | Le flow de scoring et l'agent 3 · Conversion |
 | `leads_acquisition_contactables` | Les leads de l'agent 3 qu'on a le droit de contacter | n8n, avant d'appeler Dust |
 | `agent3_resultat` | Une seule ligne : taux de payants des nouveaux venus de l'agent contre celui des autres, l'écart, et un verdict (« Trop tôt », « L'agent marche »…) | Le front, le jury |
 | `agent3_resultat_mensuel` | Le même chiffre mois par mois, pour une courbe | Le front |
@@ -233,15 +233,15 @@ flowchart LR
     S -->|vues de résultat| F[Front et CEO]
 ```
 
-| Agent (rôle dans l'équipe) | Lit | Écrit |
+| Agent ([fiches](../agents/README.md)) | Lit | Écrit |
 |---|---|---|
-| 1. Scoring (n8n) | `utilisateur`, `compte_connecte`, `evenement` | le score (`utilisateur.score_propension` ; l'équipe prévoit aussi une table `score_lead`, pas encore dans ce dépôt) |
-| 2. Conversion (Dust) | le top des gratuits (`gratuits_a_payer`) | `message`, `abonnement` |
-| **3. Acquisition (Dust + n8n), celui d'hector** | `agent3_a_traiter` (seule vue lue par Dust), `leads_acquisition_contactables`, `commentaire_social`, `entreprise_cible` | `lead`, `lead_acquisition`, `commentaire_social`, `action_acquisition` |
-| 4. Anti-désabonnement (Dust + n8n) | `abonnement`, `compte_connecte` | `message` |
-| 5. Pilote hebdo (Dust) | `taux_payants`, `agent3_resultat` et les résultats des autres agents | rien : il lance les agents 2, 3 et 4 |
+| Flow de scoring (n8n) | `lead`, `utilisateur`, comptes connectés et activité | `score_lead` (score, détail, palier, offre, raison ; table de la base de l'équipe, pas encore dans `schema.sql`) |
+| **1 · Acquisition (Dust + n8n), celui d'hector** | `agent3_a_traiter` (seule vue lue par Dust), `leads_acquisition_contactables`, `commentaire_social`, `entreprise_cible` | `lead`, `lead_acquisition`, `commentaire_social`, `action_acquisition` |
+| 2 · Adhésion (Dust) | les leads sans compte (`lead`) et leurs derniers messages | le message envoyé (à adapter : dans `schema.sql`, la table `message` exige un utilisateur inscrit) |
+| 3 · Conversion (Dust) | le top 10 de `score_lead` (ou `gratuits_a_payer`) | `message`, puis `abonnement` à la conversion |
+| 4 · Rétention (Dust) | `abonnement`, dernière visite de l'utilisateur | `message` (brouillon en attente du oui humain) |
 
-Pour les agents 1, 2, 4 et 5, le tableau indique les tables qui correspondent à leur rôle dans le récap d'équipe du 9 décembre. Leur construction est faite par les autres membres de l'équipe et n'est pas dans ce dépôt.
+Le CEO suit `taux_payants` et `agent3_resultat`. Les agents 2, 3 et 4 sont construits par les autres membres de l'équipe ; leurs règles viennent de la démo de l'équipe.
 
 ### Exemple : le parcours d'un lead LinkedIn (agent 3)
 

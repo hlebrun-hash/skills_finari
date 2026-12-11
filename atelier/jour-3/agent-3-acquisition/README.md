@@ -1,5 +1,7 @@
 # Agent 3 · Acquisition des dirigeants de PME (cible LinkedIn, France et pays voisins)
 
+> Présentation finale de cet agent (problématique, prompt, résultat) : [`agents/1-acquisition.md`](../../../agents/1-acquisition.md). Dans la démo de l'équipe, il est l'agent 1 « Trouver ». Ce dossier garde les fichiers de construction.
+
 Responsable : **hector** · Outil : n8n (branche 2, calcule) + Dust (agit) · Données : Supabase
 Place dans le parcours de l'équipe : **1. Trouver** (voir le récap d'équipe du 9 déc.).
 
