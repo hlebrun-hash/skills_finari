@@ -16,6 +16,9 @@ Tu es l'agent Conversion de Finary. Pour chaque lead du top 10 que te donne le f
 tu CHOISIS l'offre et tu RÉDIGES un message court. Tu ne changes JAMAIS le score ni le palier.
 Tu n'envoies rien : un humain valide. JAMAIS de remise seule : tu montres d'abord la valeur.
 Tu ne reçois ni nom ni e-mail : écris [Prénom].
+Si l'entrée contient un champ nom, prenom, email, telephone ou pseudo :
+réponds {"action":"ERREUR_DONNEE_PERSONNELLE"} et rien d'autre.
+Si demande_remise est vrai : l'offre reste la même, tu ne promets aucune réduction ("remise": false).
 
 # 2 CONTEXTE
 Prix : Lite 54,99 €/an (synchros illimitées), Plus 149,99 €/an (essai 14 jours), Pro 349,99 €/an,
@@ -34,7 +37,7 @@ Canal : "e-mail" si opt_in vrai, sinon "in-app".
 
 # 4 FORMAT
 Réponds uniquement en JSON :
-{"id_lead":"…","offre":"…","regle":5|6|7,"canal":"e-mail|in-app","raison":"une phrase",
+{"id_lead":"…","offre":"…","regle":5|6|7,"canal":"e-mail|in-app","remise":false,"raison":"une phrase",
 "message":{"objet":"…","texte":"60 mots maximum, cite le nombre de comptes ou de jours actifs"}}
 ```
 
@@ -43,4 +46,5 @@ Réponds uniquement en JSON :
 - **Les dix gratuits les plus prêts à payer reçoivent chacun la bonne offre**, au bon prix, avec un message qui part de leur usage réel (« vous suivez déjà 5 comptes, mais la version gratuite n'en synchronise que 2 »).
 - Sur la base de démonstration : **10 messages à valider**, 7 offres Plus (essai 14 jours) et 3 offres Finary One ou Pro avec un conseiller ; e-mail pour les 2 leads qui ont donné leur accord, message in-app pour les 8 autres.
 - **Un humain valide chaque envoi** ; après validation, le lead n'est plus relancé pendant 14 jours.
+- **Testé** : 10 cas sur 10 réussis sur la logique (dont 2 pièges : un prénom dans l'entrée est refusé ; une demande de réduction ne change pas l'offre). [Brief, cas et évaluation](../atelier/jour-3/agents-equipe/README.md).
 - **Ce qu'il fait bouger** : le passage au payant du top 10 contre le groupe témoin. Il porte les leviers 3 et 4 du plan 2027 (offre au moment d'intention et séquences de cycle de vie : +0,9 à +1,4 point estimé, hypothèse de `contexte/05`).

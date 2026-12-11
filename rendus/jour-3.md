@@ -14,13 +14,13 @@ Critères repris des slides du jour 3 (« No brief, no build », Build 1 et 2, �
 
 | Critère des slides | Notre rendu | Où | État |
 |---|---|---|---|
-| Un brief d'une page par agent, 4 questions, avant le build | Brief signé de l'agent Acquisition | [README de l'agent](../atelier/jour-3/agent-3-acquisition/README.md) | ✅ Acquisition ; ⏳ briefs des autres agents à déposer |
-| Un propriétaire nommé (un prénom) par agent | hector pour l'Acquisition | [agents/](../agents/README.md) | ✅ Acquisition ; ⏳ prénoms des autres responsables |
+| Un brief d'une page par agent, 4 questions, avant le build | Un brief par agent | [Acquisition](../atelier/jour-3/agent-3-acquisition/README.md) ; [Adhésion, Conversion, Rétention](../atelier/jour-3/agents-equipe/README.md) | ✅ |
+| Un propriétaire nommé (un prénom) par agent | hector pour l'Acquisition ; une case à remplir dans chaque brief des agents 2 à 4 | [agents-equipe/](../atelier/jour-3/agents-equipe/README.md) | ✅ Acquisition ; ⏳ prénoms des autres responsables à écrire par l'équipe |
 | Le prompt en 4 blocs (instruction, contexte, entrée, format) | Un prompt par agent | [agents/](../agents/README.md) | ✅ |
 | Pas de nom, e-mail ni téléphone envoyés au modèle | Seulement un identifiant et des signaux ; l'agent Acquisition rejette toute entrée qui en contient | Prompts | ✅ |
 | Un contrôle entre l'IA et la base (loi de Lusser : IA → contrôle → écriture) | Liste fermée d'actions, contrainte `check` en SQL, vue de conformité | [acquisition.sql](../atelier/jour-3/agent-3-acquisition/acquisition.sql) | ✅ |
-| 10 cas de test écrits avant le run (6 normaux, 2 limites, 2 pièges) | 30 cas pour l'Acquisition, écrits avant le build | [cas-de-test.md](../atelier/jour-3/agent-3-acquisition/cas-de-test.md) | ✅ Acquisition ; ⏳ autres agents |
-| Un taux de réussite sur 10 et le pire échec | 30 sur 30 après correction ; 4 échecs en 1re version, le pire expliqué | [fiche résultat des tests](../atelier/jour-3/agent-3-acquisition/fiche-resultat-tests.md) | ✅ (logique ; vrai modèle à tester) |
+| 10 cas de test écrits avant le run (6 normaux, 2 limites, 2 pièges) | 30 cas pour l'Acquisition ; 10 cas pour chacun des agents 2, 3 et 4 | [Acquisition](../atelier/jour-3/agent-3-acquisition/cas-de-test.md) ; [agents 2 à 4](../atelier/jour-3/agents-equipe/cas-de-test.md) | ✅ |
+| Un taux de réussite sur 10 et le pire échec | Acquisition : 30 sur 30 après correction (4 échecs en 1re version). Adhésion 10/10, Conversion 10/10, Rétention 7/10 puis 10/10 (le pire échec : un client à 7 jours de l'échéance laissé sans action) | [Acquisition](../atelier/jour-3/agent-3-acquisition/fiche-resultat-tests.md) ; [agents 2 à 4](../atelier/jour-3/agents-equipe/README.md) | ✅ (logique ; vrai modèle à tester) |
 | Agent ops : quelles actions demandent un oui humain, et où c'est écrit (prompt, nœud, règle) | Tableau ci-dessous | Ce fichier | ✅ |
 | Alerte quand le système échoue (échec silencieux) | Une ligne bloquée si une donnée personnelle arrive ; score manquant signalé ; vue de résultat | Prompt Acquisition | ✅ en partie |
 | Business case : ce que les agents apportent au pari, hypothèses écrites | Chiffres visés fin 2027 | Ci-dessous ; [fiche KPI](../atelier/jour-3/agent-3-acquisition/fiche-tests-reels-kpi.md) | ✅ |
@@ -60,8 +60,8 @@ Après recouvrement : **+3 à +4 points, soit 11 à 12 % fin 2027**. Le détail 
 
 ## Ce qu'il reste à faire avant vendredi
 
-- Tester le vrai modèle (clé Mistral ou Gemini) sur les cas de l'agent Acquisition.
-- Déposer les briefs, les prénoms des responsables et les 10 cas de test des agents 2, 3 et 4, avec leur taux de réussite.
-- Ajouter le forecast du jour 2 et le teardown du jour 1.
+- Tester le vrai modèle (clé Mistral ou Gemini) sur les cas de test des quatre agents.
+- Écrire le prénom du responsable dans les briefs des agents 2, 3 et 4.
+- Si les prompts collés dans Dust diffèrent de ceux du dépôt, les remplacer et relancer les cas de test.
 
 Fichiers du jour : [`agents/`](../agents/README.md), [`atelier/jour-3/`](../atelier/jour-3/), [démo interactive de l'équipe](https://claude.ai/artifact/QBhGEvYwi7WbsLZnoMxCHK).

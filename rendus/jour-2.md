@@ -23,7 +23,7 @@ Critères repris des slides du jour 2 (« What you hand in », « What done look
 | **Repo** : schema.sql, le pari, ce qui a cassé dans le Sheet | schema.sql, le pari, et les 6 cassures rejouées | Ci-dessous | ✅ |
 | Import des 100 leads et les 6 questions | Les 6 questions, réponses tirées de notre schéma | Ci-dessous | ✅ |
 | Scoring n8n : chaque lead a un score, une raison, une requête triée | Flow de scoring, grille en 6 critères, top 10 expliqué | [agents/0-flow-scoring.md](../agents/0-flow-scoring.md) | ✅ |
-| Forecast : deux nombres (brut et nettoyé) au 31 décembre, avec ce qu'on a retiré | **Pas dans le dépôt** (table `upgrades_raw` du cours) | À ajouter par l'équipe | ⏳ |
+| Forecast : deux nombres (brut et nettoyé) au 31 décembre, avec ce qu'on a retiré | Brut 1 907,98 €, nettoyé 1 889,48 € ; 5 passages retirés ; une baleine pèse 61 % du pipeline | [forecast/](../atelier/jour-2/forecast/README.md) (30 passages fictifs, SQL testé) | ✅ |
 | RGPD : peut-on écrire à ces 100 personnes ? | `opt_in_marketing` sur `lead` et `utilisateur` ; la vue ne garde que les gratuits avec accord | schema.sql | ✅ |
 
 ## Le modèle
@@ -74,6 +74,6 @@ Le flow n8n note chaque lead sur 100 (besoin, engagement, capacité, timing, can
 La fiche complète (problématique, prompt, résultat) : [agents/0-flow-scoring.md](../agents/0-flow-scoring.md).
 
 **Réponse à « qui j'appelle cette semaine ? »** : le top 10 de `score_lead` hors groupe témoin, de 72 à 89 sur 100 sur la démo.
-**Réponse à « combien on signe d'ici le 31 décembre ? »** : pas encore de forecast dans le dépôt (voir le tableau des critères).
+**Réponse à « combien on signe d'ici le 31 décembre ? »** : 1 889,48 € de forecast nettoyé (1 907,98 € brut). On a retiré 5 passages : 2 dates de signature passées, 2 sans activité depuis plus de 45 jours, 1 sans montant. Attention : un seul passage Finary One (2 500 €) fait 1 500 € du forecast ; sans lui, on signe environ 389 €. Détail : [atelier/jour-2/forecast/](../atelier/jour-2/forecast/README.md).
 
 Fichiers du jour : [exercice](../atelier/jour-2/CRM-for-Revenue-Jour2-Build-your-own-CRM.pdf), [supabase/](../atelier/jour-2/supabase/).
