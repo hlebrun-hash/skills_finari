@@ -199,7 +199,7 @@ Comment lire les liens : `||--o{` veut dire « un à plusieurs » (un utilisateu
 | Table | Pourquoi elle existe | Qui l'écrit |
 |---|---|---|
 | `lead_acquisition` | Ce que le formulaire LinkedIn nous apprend (pays, séniorité, patrimoine déclaré) et **la preuve de l'accord** (phrase cochée, date, campagne). Une ligne par lead. Porte le score et le groupe témoin. | n8n |
-| `entreprise_cible` | Les PME à qui proposer un partenariat. Aucune personne, aucun nom de dirigeant. | n8n, depuis les registres publics |
+| `entreprise_cible` | Les PME à qui proposer un partenariat. Aucune personne, aucun nom de dirigeant. Garde la catégorie INSEE et l'opposition à la prospection, pour les exclure. | n8n, depuis les registres publics |
 | `commentaire_social` | Les commentaires sous les vidéos et posts de Finary. On garde l'identifiant et des signaux vrai/faux, **jamais le pseudo ni le texte**. Le score se calcule tout seul. | n8n, depuis les API officielles |
 | `action_acquisition` | Le journal de chaque décision de l'agent, avec sa raison et qui a dit oui. Sert à mesurer le taux de réussite et à contrôler. | n8n, avec la réponse de Dust |
 
@@ -209,12 +209,13 @@ Une vue est une requête sauvegardée qu'on lit comme une table (`select * from 
 
 | Vue | Ce qu'elle répond | Qui la lit |
 |---|---|---|
-| `taux_payants` | Le taux de payants : payants ÷ actifs des 30 derniers jours. C'est le suivi du 8 % → 12 %. | Le CEO, l'agent 5 (Pilote hebdo) |
-| `gratuits_a_payer` | **La question du pari** : les gratuits qu'on a le droit de contacter, classés par score, avec **quand** les contacter (maintenant, cette semaine, attendre un signal, ou réparer la synchro d'abord) | Les agents 1 et 2 |
+| `taux_payants` | Le taux de payants : payants ÷ actifs des 30 derniers jours. C'est le suivi du 8 % → 12 %. | Le CEO |
+| `gratuits_a_payer` | **La question du pari** : les gratuits qu'on a le droit de contacter, classés par score, avec **quand** les contacter (maintenant, cette semaine, attendre un signal, ou réparer la synchro d'abord) | Le flow de scoring et l'agent 3 · Conversion |
 | `leads_acquisition_contactables` | Les leads de l'agent 3 qu'on a le droit de contacter | n8n, avant d'appeler Dust |
 | `agent3_resultat` | Une seule ligne : taux de payants des nouveaux venus de l'agent contre celui des autres, l'écart, et un verdict (« Trop tôt », « L'agent marche »…) | Le front, le jury |
 | `agent3_resultat_mensuel` | Le même chiffre mois par mois, pour une courbe | Le front |
 | `agent3_resultat_par_canal` | Le même verdict par canal (LinkedIn, commentaires YouTube, Instagram, TikTok) | hector, pour couper un canal qui ne rapporte rien |
+| `agent3_a_traiter` | Ce que l'agent Dust doit traiter : une ligne par lead, entreprise ou commentaire, avec un JSON **anonymisé** (identifiant et signaux, jamais de nom, d'e-mail, de pseudo ni de texte). Les entreprises filiales de groupes ou opposées à la prospection n'y sont pas. | n8n, puis Dust (via le Google Sheet) |
 
 Le score de `gratuits_a_payer` est fait de règles simples (aha en 7 jours +30, limite des 2 synchros +20, paywall vu +15… synchro cassée −30). Les poids sont des **hypothèses** à recaler sur la cohorte 2026.
 
@@ -232,15 +233,15 @@ flowchart LR
     S -->|vues de résultat| F[Front et CEO]
 ```
 
-| Agent (rôle dans l'équipe) | Lit | Écrit |
+| Agent ([fiches](../agents/README.md)) | Lit | Écrit |
 |---|---|---|
-| 1. Scoring (n8n) | `utilisateur`, `compte_connecte`, `evenement` | le score (`utilisateur.score_propension` ; l'équipe prévoit aussi une table `score_lead`, pas encore dans ce dépôt) |
-| 2. Conversion (Dust) | le top des gratuits (`gratuits_a_payer`) | `message`, `abonnement` |
-| **3. Acquisition (Dust + n8n), celui d'hector** | `leads_acquisition_contactables`, `commentaire_social`, `entreprise_cible` | `lead`, `lead_acquisition`, `commentaire_social`, `action_acquisition` |
-| 4. Anti-désabonnement (Dust + n8n) | `abonnement`, `compte_connecte` | `message` |
-| 5. Pilote hebdo (Dust) | `taux_payants`, `agent3_resultat` et les résultats des autres agents | rien : il lance les agents 2, 3 et 4 |
+| Flow de scoring (n8n) | `lead`, `utilisateur`, comptes connectés et activité | `score_lead` (score, détail, palier, offre, raison ; table de la base de l'équipe, pas encore dans `schema.sql`) |
+| **1 · Acquisition (Dust + n8n), celui d'hector** | `agent3_a_traiter` (seule vue lue par Dust), `leads_acquisition_contactables`, `commentaire_social`, `entreprise_cible` | `lead`, `lead_acquisition`, `commentaire_social`, `action_acquisition` |
+| 2 · Adhésion (Dust) | les leads sans compte (`lead`) et leurs derniers messages | le message envoyé (à adapter : dans `schema.sql`, la table `message` exige un utilisateur inscrit) |
+| 3 · Conversion (Dust) | le top 10 de `score_lead` (ou `gratuits_a_payer`) | `message`, puis `abonnement` à la conversion |
+| 4 · Rétention (Dust) | `abonnement`, dernière visite de l'utilisateur | `message` (brouillon en attente du oui humain) |
 
-Pour les agents 1, 2, 4 et 5, le tableau indique les tables qui correspondent à leur rôle dans le récap d'équipe du 9 décembre. Leur construction est faite par les autres membres de l'équipe et n'est pas dans ce dépôt.
+Le CEO suit `taux_payants` et `agent3_resultat`. Les agents 2, 3 et 4 sont construits par les autres membres de l'équipe ; leurs règles viennent de la démo de l'équipe.
 
 ### Exemple : le parcours d'un lead LinkedIn (agent 3)
 

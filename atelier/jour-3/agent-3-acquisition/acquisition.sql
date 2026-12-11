@@ -5,7 +5,7 @@
 -- =====================================================================
 
 drop view  if exists agent3_resultat, agent3_resultat_mensuel cascade;
-drop view  if exists agent3_resultat_par_canal cascade;
+drop view  if exists agent3_resultat_par_canal, agent3_a_traiter cascade;
 drop table if exists action_acquisition, commentaire_social, lead_acquisition, entreprise_cible cascade;
 drop function if exists calcul_score_acquisition(text, boolean, tranche_patrimoine, text, int);
 
@@ -54,6 +54,8 @@ create table entreprise_cible (
   secteur          text,
   effectif         int,
   source           text not null,               -- api_recherche_entreprises, bce_open_data, zefix…
+  categorie        text,                        -- catégorie INSEE : PME, ETI, GE (seules les PME passent)
+  opposition_prospection boolean not null default false,  -- « opposition à la diffusion commerciale » de l'API
   statut           text not null default 'nouveau' check (statut in ('nouveau','brouillon_pret','envoye','refus','partenaire'))
 );
 
@@ -206,4 +208,37 @@ where not a.groupe_temoin and u.date_inscription >= (select d from lancement)
 group by a.canal_agent
 order by nouveaux_payants desc;
 
+-- 9. Ce que l'agent Dust reçoit : une ligne par élément à traiter, déjà anonymisée.
+--    Colonne entree = le JSON exact des instructions (jamais de nom, e-mail, pseudo ni texte).
+--    n8n la lit (ou la copie dans le Google Sheet que Dust lit), puis écrit la réponse dans action_acquisition.
+create view agent3_a_traiter as
+select a.id_lead::text as id, 'personne' as type,
+       jsonb_build_object('id_lead', a.id_lead, 'type', 'personne', 'pays', a.pays, 'source', l.source,
+         'opt_in', l.opt_in_marketing, 'age_consentement_jours', (now()::date - a.date_consentement::date),
+         'doublon', l.id_utilisateur is not null, 'opposition', a.opposition,
+         'demande_effacement', a.demande_effacement, 'demande_remise', a.demande_remise,
+         'seniorite', a.seniorite, 'profession_liberale', a.profession_liberale,
+         'patrimoine_declare', a.patrimoine_declare, 'interet_declare', a.interet_declare,
+         'effectif', a.effectif_entreprise, 'score_acquisition', a.score_acquisition) as entree
+from lead_acquisition a join lead l on l.id_lead = a.id_lead
+where not a.groupe_temoin
+  and not exists (select 1 from action_acquisition x where x.id_lead = a.id_lead)
+union all
+select e.numero_entreprise, 'entreprise',
+       jsonb_build_object('numero_entreprise', e.numero_entreprise, 'type', 'entreprise', 'pays', e.pays,
+         'secteur', e.secteur, 'effectif', e.effectif)
+from entreprise_cible e
+where e.statut = 'nouveau' and coalesce(e.categorie, 'PME') = 'PME' and not e.opposition_prospection
+union all
+select c.id_commentaire, 'commentaire',
+       jsonb_build_object('id_commentaire', c.id_commentaire, 'type', 'commentaire', 'plateforme', c.plateforme,
+         'langue', c.langue, 'age_jours', (now()::date - c.date_commentaire::date),
+         'deja_repondu', false, 'signal_dirigeant', c.signal_dirigeant, 'signal_patrimoine', c.signal_patrimoine,
+         'signal_intention', c.signal_intention, 'signal_support', c.signal_support, 'signal_negatif', c.signal_negatif,
+         'signal_mineur', c.signal_mineur, 'signal_opposition', c.signal_opposition, 'compte_pro', c.compte_pro,
+         'score_commentaire', c.score_commentaire)
+from commentaire_social c
+where c.action is null;
+
 -- Utilisation dans le front : select * from agent3_resultat;  select * from agent3_resultat_par_canal;
+-- Utilisation par n8n / Dust : select id, type, entree from agent3_a_traiter;

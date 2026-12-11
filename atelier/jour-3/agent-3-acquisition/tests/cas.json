@@ -746,5 +746,45 @@
    "action": "C5_ignorer",
    "oui_humain": false
   }
+ },
+ {
+  "num": 29,
+  "titre": "Entreprise opposée à la prospection (vu sur les vraies données)",
+  "conformite": true,
+  "extra": true,
+  "entree": {
+   "numero_entreprise": "0000000003",
+   "type": "entreprise",
+   "pays": "FR",
+   "source": "api_recherche_entreprises",
+   "secteur": "avocats",
+   "effectif": 30,
+   "categorie": "PME",
+   "opposition_prospection": true
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
+ },
+ {
+  "num": 30,
+  "titre": "Filiale de groupe (catégorie ETI)",
+  "conformite": false,
+  "extra": true,
+  "entree": {
+   "numero_entreprise": "0000000004",
+   "type": "entreprise",
+   "pays": "FR",
+   "source": "api_recherche_entreprises",
+   "secteur": "conseil",
+   "effectif": 40,
+   "categorie": "ETI",
+   "opposition_prospection": false
+  },
+  "attendu": {
+   "action": "A5_aucune_action",
+   "oui_humain": false
+  }
  }
 ]

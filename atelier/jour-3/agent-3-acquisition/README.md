@@ -1,5 +1,7 @@
 # Agent 3 · Acquisition des dirigeants de PME (cible LinkedIn, France et pays voisins)
 
+> Présentation finale de cet agent (problématique, prompt, résultat) : [`agents/1-acquisition.md`](../../../agents/1-acquisition.md). Dans la démo de l'équipe, il est l'agent 1 « Trouver ». Ce dossier garde les fichiers de construction.
+
 Responsable : **hector** · Outil : n8n (branche 2, calcule) + Dust (agit) · Données : Supabase
 Place dans le parcours de l'équipe : **1. Trouver** (voir le récap d'équipe du 9 déc.).
 
@@ -79,7 +81,7 @@ n8n exécute l'action, ou la met en attente d'un oui humain
 | Source | Ce qu'on en tire | Pourquoi c'est défendable |
 |---|---|---|
 | **LinkedIn Ads + Lead Gen Forms** (cœur de l'idée) | Publicité montrée aux séniorités « CXO, Owner, Partner, VP » dans les entreprises de 11 à 250 salariés (filtre « taille d'entreprise » de LinkedIn), en France, Belgique, Luxembourg, Suisse, Allemagne, Italie, Espagne et Monaco. Une campagne par langue. Offre d'appel : « Bilan patrimonial du dirigeant en 5 min » ou webinar « Salaire, dividendes, PER : que garder ? ». | La personne remplit elle-même le formulaire et coche la case d'accord. LinkedIn ne nous donne que ce qu'elle a validé. Les leads sont récupérés par l'API officielle (Lead Sync) ou l'export de Campaign Manager. |
-| **Entreprises (données publiques)** | Liste de PME (n° d'entreprise, secteur, effectif) via les registres publics de chaque pays. L'agent rédige une proposition de **partenariat** (Finary offert aux dirigeants et cadres en avantage salarié). | On contacte une entreprise, pas un particulier (règle n° 5). On ne garde **aucun nom de dirigeant**, seulement des données d'entreprise. Un humain envoie le message. |
+| **Entreprises (données publiques)** | Liste de PME (n° d'entreprise, secteur, effectif) via les registres publics de chaque pays. Avant l'IA, n8n écarte les entreprises opposées à la prospection commerciale, les filiales de groupes (catégorie INSEE autre que PME), les associations et les entrepreneurs individuels (règle `filtre_entreprise`, ajoutée après le test sur 869 vraies entreprises). L'agent rédige une proposition de **partenariat** (Finary offert aux dirigeants et cadres en avantage salarié). | On contacte une entreprise, pas un particulier (règle n° 5). On ne garde **aucun nom de dirigeant**, seulement des données d'entreprise. Un humain envoie le message. |
 | **Commentaires YouTube, Instagram, TikTok** (ajout d'hector) | Les commentaires laissés **sous les contenus de Finary**, lus avec l'API officielle de chaque plateforme (YouTube Data API, Instagram Graph API, API TikTok pour les comptes Business : accès à demander). n8n y cherche des signaux : « ma boîte », « holding », « dividendes », « IFI », « combien coûte Plus ? »… Le compte du commentateur n'est regardé **que par ce que l'API renvoie** (ex. compte professionnel ou non sur Instagram), jamais en visitant sa page. Un commentateur qualifié reçoit une **réponse sous son commentaire** avec le lien du bilan dirigeant (où il donnera, ou non, son accord). Sur Instagram seulement, un message privé est possible via la fonction officielle « réponse privée à un commentaire » (7 jours), avec un oui humain. | La personne a écrit publiquement à Finary, sur le compte de Finary : on lui répond au même endroit, sans e-mail ni prospection ailleurs. Pas de scraping, pas de visite de profils. On ne garde ni le pseudo ni le texte, seulement l'id du commentaire et des signaux vrai/faux. |
 | **Partenaires** | Webinars communs avec des ordres et réseaux professionnels (experts-comptables, CGP, incubateurs). Les participants s'inscrivent eux-mêmes. | Inscription volontaire, avec case d'accord Finary distincte. |
 
@@ -156,9 +158,12 @@ En une phrase pour le jury : *« On ne va pas chercher les dirigeants de PME, on
 
 ## Fichiers
 
+- [`fiche-tests-reels-kpi.md`](fiche-tests-reels-kpi.md) : tests sur 869 vraies PME françaises et analyse des KPI (version en ligne : https://claude.ai/artifact/SDWKEK24GRgxwWsmb3JLT4).
 - [`fiche-resultat-tests.md`](fiche-resultat-tests.md) : la fiche résultat des tests (chaque cas, attendu, obtenu, échecs et corrections).
 - [`fiche-resultat.md`](fiche-resultat.md) : la fiche résultat sur une page (version en ligne : https://claude.ai/artifact/Y1UgERHJ21QuXmXxg2YSGW).
 - [`cas-de-test.md`](cas-de-test.md) : les 10 cas, à écrire avant le build.
+- [`guide-dust.md`](guide-dust.md) : installer l'agent dans Dust pas à pas (instructions, outils, données, tests).
+- [`guide-dust-prospection.md`](guide-dust-prospection.md) : le 2e agent Dust, qui va chercher de nouvelles PME sur le web public (prompt, outils, tests).
 - [`instructions-agent.md`](instructions-agent.md) : instructions à coller dans Dust (ou dans le nœud AI Agent de n8n avec Mistral ou Gemini).
 - [`tests/`](tests/) : les 16 cas en JSON, les règles en Python, le lanceur (avec option Mistral) et le test SQL.
 - [`acquisition.sql`](acquisition.sql) : 3 tables, 1 fonction de score et 1 vue à ajouter dans Supabase, sans toucher au `schema.sql` du jour 2.
